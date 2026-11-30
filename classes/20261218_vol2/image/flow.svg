@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" font-family="Mamelon 4 Hi" text-anchor="middle">
+<g fill="#fff" stroke="#6CB67F" stroke-width="4">
+<rect x="10" y="40" width="240" height="120" rx="18"/><rect x="330" y="40" width="240" height="120" rx="18" fill="#EAF5ED"/><rect x="650" y="40" width="240" height="120" rx="18"/></g>
+<g fill="#2F7A48" font-size="30" font-family="Mamelon 5 Hi"><text x="130" y="112">CSV</text><text x="450" y="112">AI</text><text x="770" y="112">ダッシュボード</text></g>
+<g fill="#6CB67F"><path d="M262 100h50l-14-16m14 16l-14 16" stroke="#6CB67F" stroke-width="6" fill="none"/><path d="M582 100h50l-14-16m14 16l-14 16" stroke="#6CB67F" stroke-width="6" fill="none"/></g>
+</svg>
