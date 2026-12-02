@@ -41,29 +41,41 @@
 #label([葉(1人・1チームでできる作業)まで、手書きで分けてください], hint: "足りなくなったら裏側を使ってもよい")
 #v(10pt)
 #box-w(185pt, 0)
-#v(18pt)
+#v(16pt)
 
-// PART 2
+// PART 2(欄の順は、スライド「発表のやり方」の話す順番に合わせる)
 #part(2, [グループごとのデータ分析])
-#v(10pt)
-#label([2-1 出力形式は何を使うか], hint: "あてはまるものに○をつける")
-#v(10pt)
-#pad(left: 6pt, text(size: 11pt)[Excel #h(8pt)・#h(8pt) Markdown #h(8pt)・#h(8pt) HTML #h(8pt)・#h(8pt) PDF #h(8pt)・#h(8pt) PPTX #h(8pt)・#h(8pt) その他])
+#v(8pt)
+#label([2-1 データの中身], hint: "1行は何か・いつからいつまでのデータか")
+#v(6pt)
+#box-w(40pt, 1)
 #v(10pt)
 #grid(columns: (1fr, 1fr), column-gutter: 12pt,
-  [#label([2-2 何を狙いに行くか]) #v(10pt) #box-w(110pt, 3)],
-  [#label([2-3 追加で調査したい項目はなにか]) #v(10pt) #box-w(110pt, 3)])
-#v(18pt)
+  [#label([2-2 何を狙いに行くか], hint: "一言で") #v(6pt) #box-w(62pt, 2)],
+  [#label([2-3 出力形式は何を使うか], hint: "○をつける。見やすくした点も一言") #v(6pt)
+    #block(width: 100%, height: 62pt, stroke: 0.7pt + rgb("#888"), radius: 5pt, inset: (x: 8pt, y: 6pt), align(left, [
+      #text(size: 10pt)[Excel #h(5pt)・#h(5pt) Markdown #h(5pt)・#h(5pt) HTML \ PDF #h(5pt)・#h(5pt) PPTX #h(5pt)・#h(5pt) その他]
+      #v(1fr)
+      #grid(columns: (auto, 1fr), column-gutter: 4pt, align: bottom,
+        text(size: 8pt, fill: gray)[見やすくした点], box(width: 100%, height: 11pt, stroke: (bottom: 0.7pt + rgb("#888"))))]))])
+#v(10pt)
+#grid(columns: (1fr, 1fr), column-gutter: 12pt,
+  [#label([2-4 分かったこと], hint: "3行で。根拠の数字も") #v(6pt) #box-w(88pt, 3)],
+  [#label([2-5 追加で調べたい項目]) #v(6pt) #box-w(88pt, 3)])
+#v(14pt)
 
-// PART 3
-#part(3, [感想])
-#v(10pt)
-#label([今日やってみて、どうだったか？])
-#v(10pt)
-#box-w(80pt, 2)
-#v(18pt)
+// PART 3(最後のスライド「次のアクション」で書く)
+#part(3, [次のアクション])
+#v(8pt)
+#grid(columns: (auto, 1fr), column-gutter: 8pt, row-gutter: 12pt, align: bottom,
+  text(size: 9pt)[いつ], box(width: 100%, height: 14pt, stroke: (bottom: 0.7pt + rgb("#888"))),
+  text(size: 9pt)[何のデータで], box(width: 100%, height: 14pt, stroke: (bottom: 0.7pt + rgb("#888"))),
+  text(size: 9pt)[何を見える化するか], box(width: 100%, height: 14pt, stroke: (bottom: 0.7pt + rgb("#888"))))
+#v(20pt)
 
 // PART 4
-#part(4, [メモ])
-#v(10pt)
-#box-w(120pt, 3)
+#part(4, [感想・メモ])
+#v(8pt)
+#label([今日やってみて、どうだったか？ ほかにメモがあれば])
+#v(6pt)
+#box-w(70pt, 2)
