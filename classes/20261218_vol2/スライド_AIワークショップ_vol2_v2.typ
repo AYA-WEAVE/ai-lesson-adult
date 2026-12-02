@@ -322,20 +322,57 @@
   #v(10pt)
   #sub[「文字で表せるものなら何でも」作れる]
 ]
+// 4章用の部品(共通定義は触らず、この章の中だけで使う)
+// 矢印でつなぐフローチャート(枠なし)。文字は中央そろえ、間に緑の下向き矢印を置く
+#let darrow = box(width: 28pt, height: 36pt, {
+  place(top + left, dx: 12.5pt, line(start: (0pt, 0pt), end: (0pt, 24pt), stroke: 3pt + g))
+  place(top + left, polygon(fill: g, (0pt, 22pt), (28pt, 22pt), (14pt, 36pt)))
+})
+#let flow(..nodes) = {
+  let items = ()
+  for (k, n) in nodes.pos().enumerate() {
+    if k > 0 { items.push(darrow) }
+    items.push(text(size: 26pt, fill: rgb("#333"), n))
+  }
+  grid(columns: (1fr,), row-gutter: 11pt, align: center, ..items)
+}
+// Tips用の節。節番号を使わず、カウンタも進めない(番号の位置に「Tips」を置く)
+#let tips-dense(title, body) = {
+  pagebreak(weak: true)
+  text(size: 64pt, font: FB, weight: "regular", fill: g)[Tips]
+  h(14pt)
+  box(width: 26pt, height: 64pt, place(top + left, line(start: (4pt, 65pt), end: (22pt, 1pt), stroke: 4pt + g)))
+  h(14pt)
+  text(size: 48pt, font: FB, weight: "regular")[#title]
+  v(16pt)
+  pad(left: 5pt, { set par(leading: 0.55em); body })
+}
+
 #dense([「文字」が出せるということは])[
   #cols((1fr, 1fr),
     [
-      #lead[① プログラム]
-      #v(22pt)
-      #bl([プログラミングで作る成果物は\ 文字でできている], [文字の連なりを出力するのは\ AIの得意分野], [実体も計測もいらない\ 文字を書くだけで仕事が成る])
+      #align(center)[#lead[プログラム]]
+      #v(10pt)
+      #align(center)[#gh[作れる理由]]
+      #v(12pt)
+      #flow(
+        [プログラミングで作る成果物は\ 文字でできている],
+        [文字の連なりを出力するのは\ AIの得意分野],
+        [実体も計測もいらない\ 文字を書くだけで仕事が成る])
     ],
     [
-      #lead[② 別のAIへの指示]
-      #v(22pt)
-      #bl([AIに指示を出すとき\ 手入力の文字を渡している], [文字を出せるAIなら\ 別のAIにも指示を出せる], [自分で回り続けるループになる\ → AIエージェントの原理])
+      #align(center)[#lead[別のAIへの指示]]
+      #v(10pt)
+      #align(center)[#gh[作れる理由]]
+      #v(12pt)
+      #flow(
+        [AIに指示を出すとき\ 手入力の文字を渡している],
+        [文字を出せるAIなら\ 別のAIにも指示を出せる],
+        [自分で回り続けるループになる],
+        text(font: FB, weight: "regular", fill: gd)[AIエージェントの原理])
     ])
 ]
-#dense([Tips AIエージェントの動き方])[
+#tips-dense([AIエージェントの動き方])[
   #grid(columns: (1.15fr, 0.85fr), column-gutter: 10pt, align: horizon,
     nl(size: 24pt, gap: 14pt,
       [入力：人が外から与えるきっかけ],
