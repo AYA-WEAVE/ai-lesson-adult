@@ -36,11 +36,20 @@
 #v(12pt)
 
 // PART 1
-#part(1, [カレーのWBSを書く])
+#part(1, [「食材を用意」のWBSを書く])
 #v(10pt)
-#label([葉(1人・1チームでできる作業)まで、手書きで分けてください], hint: "足りなくなったら裏側を使ってもよい")
+#label([「食材を用意」の下に、ワークパッケージ(誰がやっても同じ結果になる作業)を並べてください], hint: "足りなければ裏側も使ってよい")
 #v(10pt)
-#box-w(185pt, 0)
+// 頂点の「食材を用意」は印刷済み。その下は自由に書く
+#block(width: 100%, height: 185pt, stroke: 0.7pt + rgb("#888"), radius: 5pt, clip: true)[
+  #align(top + center)[
+    #v(12pt)
+    #box(fill: rgb("#EAF5ED"), stroke: 1.2pt + g, radius: 5pt, inset: (x: 16pt, y: 6pt),
+      text(size: 11pt, font: FB, weight: "regular")[食材を用意])
+    #v(0pt)
+    #line(angle: 90deg, length: 14pt, stroke: 1.2pt + rgb("#999"))
+  ]
+]
 #v(16pt)
 
 // PART 2(欄の順は、スライド「発表のやり方」の話す順番に合わせる)
