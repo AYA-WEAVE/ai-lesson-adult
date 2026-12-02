@@ -133,6 +133,16 @@
   #image("image/flow.svg", width: 62%)
 ]
 
+#slide([最初の準備])[
+  #let pic(img) = box(stroke: 1pt + rgb("#ccc"), image(img, width: 100%))
+  #pad(left: 4pt)[#align(left)[
+    #grid(columns: (1.25fr, 0.75fr), column-gutter: 40pt, row-gutter: 20pt, align: top + left,
+      bl(size: 30pt, [Googleドライブの画面を\ 開いておくこと]),
+      bl(size: 30pt, [お使いのAIの画面を\ 開いておくこと]),
+      pic("image/prep_drive.png"), pic("image/prep_ai.png"))
+  ]]
+]
+
 // ===== 第1章 =====
 #chapter(1, "前回の振り返り")
 #slide([前回の復習1])[
