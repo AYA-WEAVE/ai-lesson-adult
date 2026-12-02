@@ -406,8 +406,8 @@
       #v(16pt)
       #grid(columns: (1fr, 1fr, 1fr), column-gutter: 6pt, row-gutter: 6pt, ..range(9).map(k => rect(width: 100%, height: 16pt, fill: if k < 3 { gl } else { rgb("#f1f1f1") }, radius: 2pt)))
     ])
-  #v(26pt)
-  #bl(size: 24pt, [本は長くても読める。章・見出し・目次で構造化され、何人もの校正を通っているから], [AIの出力は、せいぜい数百行・数千文字。読めないはずがない], [分かりにくい理由は、構造化されていないから])
+  #v(30pt)
+  #lead[文字の連続を見るからわかりにくいが、\ #text(fill: gd)[構造化された出力]にすればもっと見やすくなる]
 ]
 #slide([構造化されたデータとは])[
   #align(center)[
