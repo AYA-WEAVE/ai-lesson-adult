@@ -519,19 +519,29 @@
 ]
 
 
-#let card(n, title, rows) = [
-  #text(size: 26pt, font: FB, fill: gd)[STEP #n]#h(12pt)#text(size: 30pt, font: FB)[#title]
-  #v(14pt)
-  #grid(columns: (160pt, 1fr), row-gutter: 18pt, column-gutter: 8pt, align: top + left,
-    ..rows.map(r => (text(size: 20pt, font: FB, fill: g)[#r.at(0)], text(size: 22pt, fill: rgb("#333"))[#r.at(1)])).flatten())
-]
+// STEP 1・2: 左右の同じ項目を横に並べる。1つの表にして行を共有し、行の高さは長い方に揃える
+#let step-pair(a, b) = {
+  let lbl(t) = text(size: 20pt, font: FB, fill: g)[#t]
+  let ctt(t) = text(size: 22pt, fill: rgb("#333"))[#t]
+  let ttl(s) = [#text(size: 26pt, font: FB, fill: gd)[STEP #s.at(0)]#h(12pt)#text(size: 30pt, font: FB)[#s.at(1)]]
+  let head = (x: 0pt, top: 0pt, bottom: 4pt)
+  let cells = (grid.cell(colspan: 2, inset: head, ttl(a)), [], [], grid.cell(colspan: 2, inset: head, ttl(b)))
+  for i in range(a.at(2).len()) {
+    let ra = a.at(2).at(i)
+    let rb = b.at(2).at(i)
+    cells += (lbl(ra.at(0)), ctt(ra.at(1)), [], [], lbl(rb.at(0)), ctt(rb.at(1)))
+  }
+  // 列: 左の見出し・本文 / 緑の縦線をはさむ余白2つ / 右の見出し・本文。行の上下14ptずつ = 項目の間28pt
+  grid(columns: (168pt, 1fr, 18pt, 18pt, 168pt, 1fr), inset: (x: 0pt, y: 14pt), align: top + left,
+    grid.vline(x: 3, stroke: 1pt + g), ..cells)
+}
 #dense([STEP 1・2 用意して、説明させる])[
-  #cols((1fr, 1fr),
-    card(1, [CSVを準備する], (
+  #step-pair(
+    (1, [CSVを準備する], (
       ([やること], [Googleドライブから\ データを落とす\ コピーを作業用にする]),
       ([確認すること], [文字化けしないか\ 行数と列名\ 個人情報の列がないか]),
       ([ありがちな失敗], [元データを\ そのまま書き換える]))),
-    card(2, [中身をAIに説明させる], (
+    (2, [中身をAIに説明させる], (
       ([依頼例], [「添付のCSVを読んで、\ ①1行が何か、期間、行数\ ②各列の意味と単位\ ③文字で読まれた列、空欄\ （0とは区別して）\ 分からないことは\ 『分からない』と書いて」]),
       ([確認すること], [1行の単位・時間の単位が\ 自分の理解と合うか\ 合ったら、ワークシート2-1へ]),
       ([ありがちな失敗], [説明を読まずに進めて\ あとで数字が合わなくなる]))))
@@ -543,24 +553,17 @@
     #set text(size: 22pt, fill: rgb("#333"))
     #set par(leading: 0.6em)
     #align(left)[
-      ここから、次の手順で分析を進めたい。1回に1つだけ案内して。\
+      ここから、次の順で分析を進めたい。1回に1つだけ案内して。\
+      狙いを決める → ダッシュボードを作る → HTMLを開く →\
+      数字を確かめる → 見やすく直す → 分かったことをまとめる\
       私が「できた」と言うまで、次へ進まないで。作るものは、あなたが作って。\
       最初に、私のPCがMacかWindowsかを聞いて。\
       ダッシュボードは1ファイルのHTMLで、外部ライブラリなし。\
-      画面の上に、確かめ用の数字（合計・最大など）を出して。
-      #v(8pt)
-      #grid(columns: (1fr, 1fr), column-gutter: 24pt, row-gutter: 10pt, align: top + left,
-        [#text(fill: g, font: FB)[3]　狙い（何を知りたいか）を、私と決める],
-        [#text(fill: g, font: FB)[6]　数字を、CSVと照らして確かめる],
-        [#text(fill: g, font: FB)[4]　狙いに合うHTMLダッシュボードを作る],
-        [#text(fill: g, font: FB)[7]　見やすく直す（数字は変えない）],
-        [#text(fill: g, font: FB)[5]　HTMLを保存して、ブラウザで開く],
-        [#text(fill: g, font: FB)[8]　分かったこと・調べたい項目を、Markdownに])
+      画面の上に、確かめ用の数字（合計・最大など）を出して。見やすく直しても、数字は変えないで。
     ]
   ]
   #v(10pt)
-  #text(size: 24pt, fill: rgb("#444"))[進めながら、ワークシートの2-1〜2-5を埋める。詰まったら、手を挙げる] \
-  #text(size: 24pt, fill: rgb("#444"))[早く終わったら：別の数字を1つ、CSVと照らす／隣の人に画面を見せる]
+  #text(size: 24pt, fill: rgb("#444"))[進めながら、ワークシートの2-1〜2-5を埋める]
 ]
 // ===== 第5章 =====
 #slide([報告の型])[
