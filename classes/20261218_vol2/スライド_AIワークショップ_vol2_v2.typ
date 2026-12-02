@@ -150,24 +150,19 @@
 #slide([WBSとは])[
   #big[Work Breakdown Structure]
   #v(10pt)
-  #sub-img[= 構造的に分割された仕事#cite("wbs")\ 誰がやっても同じ具体的な作業まで細分化する\ ITパスポートやSPIで出てくるかも]
+  #sub-img[= 構造的に分割された仕事#cite("wbs")\ 誰がやっても同じ具体的な作業まで細分化する\ 出題の可能性：ITパスポート・SPI]
 ]
 #refnote("wbs")
-#slide([WBSの図(例)])[
-  #sub-img[WBSという行為の最終形は]\
-  #big-img[ある作業を、この図のように分割して表示することです]
-  #v(16pt)
+#slide([WBSの最終形態])[
   #image("image/wbs_curry_plain.svg", width: 1024pt)
   #v(6pt)
   #text(size: 24pt, fill: rgb("#777"))[出典:#cite("wbs")]
 ]
 #refnote("wbs")
 
-#dense([「切る」は人で答えが変わる])[
-  #lead[「買う」「切る」は、まだ完成形ではない]
-  #v(10pt)
-  #txt[「何を買う？」「何を切る？」皆さんも、全く同じ答えになりますか？]
-  #v(18pt)
+#dense([「切る」の曖昧さ])[
+  #lead[図の「買う」「切る」＝ 内容が人によって違う作業]
+  #v(30pt)
   #cols((1.6fr, 1fr),
     tbl((auto, 1fr),
       th[粗い作業], th[誰がやっても同じ結果になる書き方（例）],
@@ -179,77 +174,12 @@
       #v(14pt)
       #bl(size: 24pt, [誰がやっても同じ結果になる], [1人か1チームで実行できる], [終わったか確かめられる])
     ])
-  #v(20pt)
-  #txt[そうならないために、] \
-  #text(size: 30pt, font: FB, fill: gd)[WBSでは必ず「ワークパッケージ」という単位まで、作業を分割する]
+  #v(36pt)
+  #text(size: 30pt, font: FB, fill: gd)[作業の分割の終点 = ワークパッケージ]
 ]
 #refnote("wbs")
-#slide([WBSには2種類ある])[
-  #pad(left: 4pt)[#align(left)[
-    #big[プロセスWBS] \
-    #sub[大まかに全体の流れを明らかにする]
-    #v(90pt)
-    #big[成果物WBS] \
-    #sub[作りたいものから逆算する]
-  ]]
-]
-
-#dense([WBSの2種類を比べる])[
-  #lead[2種類のWBSは、使う場面が違う]
-  #v(24pt)
-  #tbl((auto, 1fr, 1fr),
-    th[比べる点], th[プロセス型], th[成果物型],
-    [目的], [大まかな全体の流れを明らかにする], [作りたいものから逆算する],
-    [使う場面], [全体の流れをつかむとき], [もう少し小規模なところ],
-    [分け方], [工程（段階）ごとに分ける], [完成品を、必要な作業まで分ける],
-    [例], [企画 → 設計 → 開発 → 試験], [カレー → 材料／調理／ごはん])
-  #v(26pt)
-  #txt[今日のカレーのWBSは、#text(fill: gd, font: FB)[成果物型]。一番下の四角（葉）を「ワークパッケージ」と呼ぶ。]
-]
-#slide([カレーのWBS])[
-  #big[成果物「カレー」の#text(fill: gd)[小規模WBS]]
-  #v(10pt)
-  #sub[ワークシートで「食材を用意」を、葉(ワークパッケージ)まで分ける\ → 他の人のを見て「本当に食材がそろうか」改善を考える]
-]
-#slide([WBSの長所と短所])[
-  #pad(left: 4pt)[#align(left)[
-    #text(size: 36pt, fill: gd, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[良い点] \
-    #sub[作業の進み具合を管理しやすい]
-    #v(40pt)
-    #text(size: 60pt, fill: rgb("#8A6100"), font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[悪い点] \
-    #text(size: 36pt, fill: rgb("#555"))[何を同時にやるか・何を待つか、時系列がわからない]
-  ]]
-]
-
-#dense([良い点を、数字で見る])[
-  #lead[細かく分かれていれば、進み具合が分かる]
-  #v(70pt)
-  #stack(dir: ltr, spacing: 10pt, ..range(10).map(k => box(width: 60pt, height: 60pt, radius: 6pt, fill: if k < 5 { g } else { white }, stroke: 2pt + g)))
-  #v(18pt)
-  #text(size: 28pt, font: FB, fill: gd)[全10作業のうち、5つ完了 → あと半分]
-  #v(110pt)
-  #text(size: 28pt, font: FB, fill: rgb("#8A6100"))[ただし]#txt[　何を同時にやるか・何を待つかは、図だけでは分からない → ガントチャートへ]
-]
-#slide([ガントチャート])[
-  #image("image/gantt.svg", width: 1024pt)
-  #sub-img[同時・順次を決めて、並べる]
-]
-
-
-#dense([ガントチャートの読み方])[
-  #lead[WBSの葉を縦に並べ、時間を横に置く]
-  #v(26pt)
-  #nl(gap: 20pt,
-    [縦は、ワークパッケージ（WBSの一番下の作業）。横は、一定の単位の時間],
-    [#text(font: FB)[順番がある作業] \ #text(size: 24pt)[「炒める」は「洗って切る」の後。切った野菜がないと、炒めても意味がない]],
-    [#text(font: FB)[並行できる作業] \ #text(size: 24pt)[「米を研ぐ・炊く」は時間がかかるが、後に続くのは盛り付けだけ。同時に進めてよい]])
-  #v(34pt)
-  #text(size: 30pt, font: FB, fill: gd)[WBS = 何をやるか　／　ガントチャート = いつ、どの順で]
-  #v(8pt)
-  #txt[この2つで、物事を遂行するための「作業分割の考え方」になる]
-]
 #dense([ワーク：「食材を用意」のWBSを書く])[
-  #lead[ワークシートPART 1に、手書きで書く]
+  #lead[ワークシートPART 1（手書き）]
   #v(24pt)
   #cols((2fr, 1fr),
     nl(size: 24pt, gap: 18pt,
@@ -265,8 +195,66 @@
       #v(26pt)
       #gh[メモ]
       #v(10pt)
-      #text(size: 24pt, fill: rgb("#333"))[足りなくなったら、\ 裏側を使ってもよい]
+      #text(size: 24pt, fill: rgb("#333"))[書く場所が足りないとき\ = 裏側も使用可]
     ])
+]
+#slide([WBSの2種類])[
+  #pad(left: 4pt)[#align(left)[
+    #big[プロセスWBS] \
+    #sub[大まかに全体の流れを明らかにする]
+    #v(90pt)
+    #big[成果物WBS] \
+    #sub[作りたいものから逆算する]
+  ]]
+]
+
+#dense([WBSの2種類の比較])[
+  #lead[目的・使う場面・分け方の違い]
+  #v(24pt)
+  #tbl((auto, 1fr, 1fr),
+    th[比べる点], th[プロセス型], th[成果物型],
+    [目的], [大まかな全体の流れを明らかにする], [作りたいものから逆算する],
+    [使う場面], [全体の流れをつかむとき], [もう少し小規模なところ],
+    [分け方], [工程（段階）ごとに分ける], [完成品を、必要な作業まで分ける],
+    [例], [企画 → 設計 → 開発 → 試験], [カレー → 材料／調理／ごはん])
+  #v(26pt)
+  #txt[カレーのWBS = #text(fill: gd, font: FB)[成果物WBS]　／　一番下の四角（葉）= ワークパッケージ]
+]
+#slide([WBSの長所と短所])[
+  #pad(left: 4pt)[#align(left)[
+    #text(size: 36pt, fill: gd, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[長所] \
+    #sub[作業の進み具合の管理しやすさ]
+    #v(40pt)
+    #text(size: 60pt, fill: rgb("#8A6100"), font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[短所] \
+    #text(size: 36pt, fill: rgb("#555"))[時系列（何を同時にやるか・何を待つか）の分かりにくさ]
+  ]]
+]
+
+#dense([長所の実践例])[
+  #lead[細かい分割 → 進み具合の把握]
+  #v(70pt)
+  #stack(dir: ltr, spacing: 10pt, ..range(10).map(k => box(width: 60pt, height: 60pt, radius: 6pt, fill: if k < 5 { g } else { white }, stroke: 2pt + g)))
+  #v(18pt)
+  #text(size: 28pt, font: FB, fill: gd)[全10作業のうち、5つ完了 → あと半分]
+  #v(110pt)
+  #text(size: 28pt, font: FB, fill: rgb("#8A6100"))[短所]#txt[　WBSには時系列（同時・待ち）が出ない → ガントチャートで補う]
+]
+#slide([短所を補うガントチャート])[
+  #image("image/gantt.svg", width: 1024pt)
+  #sub-img[同時・順次を決めて並べた図]
+]
+
+
+#dense([ガントチャートの読み方])[
+  #lead[縦 = ワークパッケージ（WBSの葉）　／　横 = 一定の単位の時間]
+  #v(26pt)
+  #nl(gap: 20pt,
+    [#text(font: FB)[順番がある作業] \ #text(size: 24pt)[「洗って切る」→「炒める」（切った野菜が前提）]],
+    [#text(font: FB)[並行できる作業] \ #text(size: 24pt)[「米を研ぐ・炊く」= 所要時間が長い・後続は盛り付けのみ → 同時進行が可能]])
+  #v(34pt)
+  #text(size: 30pt, font: FB, fill: gd)[WBS = 何をやるか　／　ガントチャート = いつ、どの順で]
+  #v(8pt)
+  #txt[WBS + ガントチャート = 物事を遂行するための「作業分割の考え方」]
 ]
 // ===== 第3章 =====
 #chapter(3, "AIを使う上で大切なこと")
