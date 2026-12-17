@@ -118,7 +118,7 @@
 
 #slide([今日のゴール])[
   #sub-img[今日持ち帰ること]\
-  #big-img[欲しい画面は、AIに頼んで#text(fill: gd)[作れる]]
+  #big-img[欲しいアプリ・機能は、AIに頼んで#text(fill: gd)[作れる]]
   #v(10pt)
   #sub-img[練習のお題：手元のデータを「見える形」にして、他の人に説明する]
   #v(20pt)
@@ -231,12 +231,20 @@
     text(size: 32pt, font: FB, fill: gd)[覚える言葉は、まずこれ1つ])
 ]
 
-// ===== 第3章(新): なぜ、頼めば作れるのか =====
+// ===== 第3章(新): なぜ、見やすいものを作らないといけないのか =====
 // 長い文章は構造化する → 見せ方はたくさんあり、中身に合わせて選ぶ → それは文字で書ける → AIも作れる
 // → その中でHTMLは「入力を受け取って反映できる」ので、アプリのように自由に作れる → 頼み方の型
-#chapter(3, "なぜ、頼めば作れるのか")
-#dense([長いだけだと、分かりにくい])[
-  #lead[文章を、#text(fill: gd)[構造化]（＝表のように整理）して見せる]
+#chapter(3, "なぜ、見やすいものを作らないといけないのか")
+// 第3章の論法: AIの出力は長い(=情報が多い) → 見やすくするには構造化 → 構造化の方法は色々 → でもAIが作れなければ手間が増える
+// → AIが作れるものは何か → AIはプログラミングが得意(三段論法) → さっきのファイルも文字で表せる → 同じ論法でAIが触れる
+// (HTMLの強み=入力を受け取って反映できる、は後回し。この章には入れない)
+#slide([AIの出力は、長い])[
+  #big[AIの出力は、#text(fill: gd)[長くて]読みにくい]
+  #v(22pt)
+  #sub[長い ＝ 情報がたくさんある]
+]
+#dense([見やすくするには])[
+  #lead[情報を見やすくするには、#text(fill: gd)[構造化]する]
   #v(14pt)
   #cols((1fr, 1fr),
     [
@@ -256,27 +264,35 @@
   #v(18pt)
   #txt[見る人が探さなくても分かるように、中身を整理して並べる]
 ]
-#slide([見せ方の選び方])[
+#dense([見せ方の選び方])[
+  #text(size: 36pt, font: FB, fill: rgb("#222"))[見せたいものに合わせた方法を選ぶことが大切]
+  #v(26pt)
   #align(center)[
-    #set text(size: 24pt)
-    #table(columns: (auto, auto), inset: 12pt, stroke: 1pt + g, align: left,
-      table.header([*伝えたい中身*], [*見せ方*]),
-      [たくさんの数字], [Excel],
-      [短いまとめ], [Markdown],
-      [長めのまとめ], [PDF・PowerPoint],
-      [入力や色を使いたい], [HTML])
-    #v(14pt)
-    #sub-img[Markdown ＝ 記号で見出しや箇条書きを作る書き方]
-    #v(4pt)
-    #sub-img[どれも文字で書ける → AIが作れる]
+    // 表ではなく、「伝えたいこと → 方法」の1行ずつ。伝えたいことから方法を選ぶ
+    #grid(columns: (auto, 80pt, auto), row-gutter: 22pt, align: horizon + left,
+      ..(
+        ("たくさんの数字", "表形式で"),
+        ("短いまとめ", "文章で"),
+        ("長いまとめ", "スライドで"),
+        ("複雑な機能", "アプリっぽく"),
+      ).map(((k, v)) => (
+        text(size: 28pt)[#k],
+        align(center, text(size: 28pt, fill: g)[→]),
+        text(size: 28pt, font: FB, fill: gd)[#v],
+      )).flatten())
   ]
 ]
-// 各サービスのアイコン(傾きは make_icons.py で付与済み、各150pt四方以内)
-#place(top + left, dx: 55.0pt, dy: 95.0pt, image("image/icon_excel.png", width: 150.0pt))
-#place(top + left, dx: 30.0pt, dy: 250.0pt, image("image/icon_markdown.png", width: 150.0pt))
-#place(top + left, dx: 5.0pt, dy: 430.0pt, image("image/icon_pptx.png", width: 150.0pt))
-#place(top + left, dx: 846.5pt, dy: 90.0pt, image("image/icon_pdf.png", width: 127.0pt))
-#place(top + left, dx: 960.0pt, dy: 290.0pt, image("image/icon_html.png", width: 150.0pt))
+// 各サービスのアイコン(傾きは make_icons.py で付与済み。見出しと副題の下に置く)
+#place(top + left, dx: 70.0pt, dy: 210.0pt, image("image/icon_excel.png", width: 120.0pt))
+#place(top + left, dx: 50.0pt, dy: 330.0pt, image("image/icon_markdown.png", width: 120.0pt))
+#place(top + left, dx: 30.0pt, dy: 455.0pt, image("image/icon_pptx.png", width: 120.0pt))
+#place(top + left, dx: 960.0pt, dy: 225.0pt, image("image/icon_pdf.png", width: 105.0pt))
+#place(top + left, dx: 1020.0pt, dy: 400.0pt, image("image/icon_html.png", width: 120.0pt))
+#slide([でも、AIが作れなければ？])[
+  #big[でも、それを#text(fill: gd)[AI]が作れなかったら、 \ 手間が増えるだけ……]
+  #v(22pt)
+  #sub[そう思っていますよね？ \ ならば、AIが作れるものは何かを考える]
+]
 #slide([AIが出せるもの])[
   #big[AIが出せるのは、画像・動画……でも一番は#text(fill: gd)[文字]]
   #v(10pt)
@@ -297,54 +313,115 @@
   grid(columns: (1fr,), row-gutter: 11pt, align: center, ..items)
 }
 
-#dense([「文字」が出せるということは])[
+#dense([プログラミングが得意と言われるが……])[
   #align(center)[
     #lead[プログラムも作れる]
     #v(24pt)
     #gh[作れる理由]
     #v(16pt)
     #flow(
-      [画面も、文字で書かれた指示書で\ できている（HTMLがそれ）],
+      [プログラミングで作る成果物は\ 文字でできている],
       [文字の連なりを出力するのは\ AIの得意分野],
-      [紙も材料もいらない\ 文字を書くだけ])
+      [実体も計測もいらない\ 文字を書くだけで仕事が成る])
   ]
 ]
 
 
-#dense([HTMLの強み])[
-  #lead[入力を受け取って、すぐ画面に#text(fill: gd)[反映]できる]
-  #v(4pt)
-  #txt[アプリのように、好きなことを自由に作れる形式]
-  #v(12pt)
-  #tbl((330pt, 1fr), size: 24pt,
-    th[さっきの画面], th[HTMLがしていたこと],
-    [勉強用の問題集], [選んだ答えを受け取って、すぐ正解と理由を出す],
-    [会議の議事録], [書いた議事録を受け取って、一覧に足す。日付と会議名で探せる],
-    [営業所の売上], [数字を並べて、一番売れた所を目立たせる（入力なし）])
-  #v(14pt)
-  #text(size: 28pt, font: FB, fill: gd)[PDFやPowerPointは基本は見るだけ。HTMLは入力欄のある画面にできる]
+#dense([さっきのファイルも])[
+  #align(center)[
+    #lead[さっきのファイルも、#text(fill: gd)[文字]でできている]
+    #v(10pt)
+    #txt[Excel ・ Markdown ・ PDF ・ PowerPoint ・ HTML]
+    #v(18pt)
+    #gh[同じ理由で、AIが作れる]
+    #v(14pt)
+    #flow(
+      [ファイルの中身は\ 決まった書き方の文字の連なりで表せる],
+      [文字の連なりを出力するのは\ AIの得意分野],
+      [だから、AIがそれらのファイルを作れる・触れる])
+  ]
 ]
 
-// 頼み方の型(見本3つの一言を、3つに分けて見せる)。「これがHTMLです」の直後に置く
-#dense([頼み方の型])[
-  #lead[画面を頼むときは、この3つを言う]
+// アプリは「どこで動かすか」が難しい → 型がない → 答えの一つがHTML(持ち帰ってほしいこと)
+#dense([アプリは、どこで動かす？])[
+  #lead[ExcelやPowerPointは、AIが難なく作れる。#text(fill: gd)[アプリ]も同じ]
+  #v(16pt)
+  #align(center)[
+    #grid(columns: (auto, 80pt, auto), row-gutter: 22pt, align: horizon + left,
+      ..(
+        ("表を作りたい", "Excel"),
+        ("スライドを作りたい", "PowerPoint"),
+        ("アプリを作りたい", "？"),
+      ).map(((k, v)) => (
+        text(size: 28pt)[#k],
+        align(center, text(size: 28pt, fill: g)[→]),
+        text(size: 28pt, font: FB, fill: gd)[#v],
+      )).flatten())
+  ]
+  #v(20pt)
+  #txt[でも、アプリには比較的むずかしいところがある]
+  #v(6pt)
+  #text(size: 30pt, font: FB, fill: gd)[どこで動かすの？ という問題]
+  #v(6pt)
+  #txt[表ならExcel、スライドならPowerPoint、のような決まった型がない]
+]
+#dense([持ち帰ってほしい答え])[
+  #lead[その答えの一つとして、#text(fill: gd)[HTML]を持って帰ってほしい]
   #v(8pt)
-  #cols((1.55fr, 1fr),
-    nl(size: 25pt, gap: 18pt,
-      [何の画面か \ #text(size: 21pt, fill: rgb("#555"))[例：会議の議事録を溜めておく場所]],
-      [一番大きく出すものは何か \ #text(size: 21pt, fill: rgb("#555"))[「見やすく」ではなく、「決定事項を一番上に大きく」]],
-      [最後に、この一言を付ける \ #text(size: 21pt, fill: rgb("#555"))[「インターネットのページのように開ける、\ 1つのファイルでお願い」]]),
-    [
-      #gh[頼んだあと]
-      #v(10pt)
-      #bl(size: 24pt, [開く \ #text(size: 20pt, fill: rgb("#555"))[方法は配った紙「ことばと困ったとき」]], [違ったら、見えたとおりに伝えて、直してもらう])
-    ])
-  #v(12pt)
-  #text(size: 28pt, font: FB, fill: gd)[コツ：大きな頼みは、分けて1つずつ頼む]
-  #v(4pt)
-  #txt[このあと貼る文にも、「1回に1つだけ案内して」と入れてある]
-  #v(0pt)
-  #text(size: 22pt, fill: rgb("#444"))[この3つを入れたひな形は、ドライブの「貼る文\_vol2.txt」の最後にある]
+  #txt[ブラウザで開くだけで動く ・ 1つのファイルで済む]
+  #v(28pt)
+  #gh[AI時代のアプリ制作]
+  #v(14pt)
+  #bl(size: 28pt, gap: 18pt,
+    [「使い捨てでもいいから作ってみよう」 \ というレベルになった],
+    [長く使い続けるアプリ制作は、やはり難しいまま \ でも、使い捨てで作れるのは、これまでなかったこと])
+]
+
+// 頼み方の型(見本3つの一言を、3つに分けて見せる)。第3章の最後に置く
+// 「アプリが使えるまで」の4段の図(矢印でつなぐ。図+2行までの説明)。頼み方の型のページは無くした
+#let fig-w = 66pt
+#let fig-h = 44pt
+#let step-arrow = box(width: 16pt, height: 14pt, {
+  place(top + left, dx: 6.5pt, line(start: (0pt, 0pt), end: (0pt, 7pt), stroke: 3pt + g))
+  place(top + left, polygon(fill: g, (0pt, 6pt), (16pt, 6pt), (8pt, 14pt)))
+})
+// 画面(ブラウザ)を簡単に描いた図。中身は呼び出し側で渡す
+#let win(inner) = box(width: fig-w, height: fig-h, stroke: 1.3pt + g, radius: 4pt, clip: true, {
+  place(top + left, rect(width: 100%, height: 11pt, fill: rgb("#e3f1e8"), stroke: none))
+  for k in range(3) { place(top + left, dx: 5pt + k * 6pt, dy: 4pt, circle(radius: 1.6pt, fill: g)) }
+  place(top + left, dx: 0pt, dy: 11pt, inner)
+})
+#let fig-chat = box(width: fig-w, height: fig-h, {
+  place(top + left, rect(width: 100%, height: 34pt, radius: 7pt, stroke: 1.3pt + g, fill: white))
+  for k in range(3) { place(top + left, dx: 8pt, dy: 8pt + k * 8pt, line(length: if k == 2 { 26pt } else { 48pt }, stroke: 2pt + rgb("#bbb"))) }
+  place(top + left, dx: 14pt, dy: 32pt, polygon(fill: white, stroke: 1.3pt + g, (0pt, 0pt), (10pt, 0pt), (3pt, 9pt)))
+})
+#let fig-file = box(width: fig-w, height: fig-h, align(center + horizon, image("image/icon_html.png", height: 42pt)))
+#let fig-browser = win({
+  place(top + left, dx: 6pt, dy: 4pt, rect(width: 52pt, height: 7pt, radius: 3pt, fill: rgb("#eee"), stroke: none))
+})
+#let fig-app = win({
+  place(top + left, dx: 5pt, dy: 4pt, rect(width: 25pt, height: 14pt, radius: 3pt, fill: g, stroke: none))
+  place(top + left, dx: 34pt, dy: 4pt, rect(width: 25pt, height: 14pt, radius: 3pt, fill: rgb("#cfe8d7"), stroke: none))
+  place(top + left, dx: 5pt, dy: 22pt, line(length: 54pt, stroke: 2pt + rgb("#bbb")))
+})
+#let step(fig, cap1, cap2) = grid(columns: (fig-w * 1.5, 520pt), column-gutter: 20pt, align: horizon + left,
+  scale(150%, reflow: true, fig),
+  [#text(size: 28pt, font: FB, fill: rgb("#222"))[#cap1] \ #text(size: 21pt, fill: rgb("#555"))[#cap2]])
+#let step-gap = grid(columns: (fig-w * 1.5, 520pt), column-gutter: 20pt, align(center, scale(150%, reflow: true, step-arrow)), [])
+
+#dense([アプリが使えるまで])[
+  #v(14pt)
+  #align(center)[
+    #stack(dir: ttb, spacing: 14pt,
+      step(fig-chat, [AIに頼む], [「こんな機能のアプリをHTMLで作って」]),
+      step-gap,
+      step(fig-file, [HTMLファイルをクリック], [AIが作ったファイルを選ぶ]),
+      step-gap,
+      step(fig-browser, [#text(fill: gd)[ブラウザ（Chromeなど）]で開く], [開き方は配った紙「ことばと困ったとき」]),
+      step-gap,
+      step(fig-app, [アプリが使える], [違ったら、見えたとおりに伝えて直してもらう]))
+  ]
 ]
 
 // ===== 第3章 =====
@@ -404,11 +481,11 @@
 
 
 // ===== 第4章 =====
-#chapter(5, "AIを使ってデータ分析")
+#chapter(5, "データ分析ダッシュボードを、AIを使って作ってみよう")
 #slide([今回のお題])[
-  #big[AIでデータ分析 → 他の人に報告]
-  #v(10pt)
-  #sub[「頼み方の型」を使って、データを画面にする \ 別のデータを扱った人にも、見て分かる形に]
+  #big[データ分析をAIツールを使って行って、 \ #text(fill: gd)[見やすいダッシュボードアプリ]を作ってみよう]
+  #v(16pt)
+  #sub[他の人に報告するには、他の人にも伝わる見せ方にすることが重要 \ だから、別のデータを扱った人にも、見て分かるダッシュボードにする]
   #v(14pt)
   #grid(columns: 2, column-gutter: 40pt,
     sub[データ：グループごとに別のデータ],
@@ -462,7 +539,7 @@
         text(fill: rgb("#555"), size: 24pt)[#it.at(1)],
       )).flatten())
     #v(22pt)
-    #text(size: 24pt, font: FB, fill: gd)[STEP 3〜7は、さっきの「頼み方の型」の練習]
+    #text(size: 24pt, font: FB, fill: gd)[STEP 3〜7は、さっきの「アプリが使えるまで」の練習]
   ]]
 ]
 
@@ -519,7 +596,7 @@
   #v(10pt)
   #grid(columns: (0.93fr, 1.07fr), column-gutter: 24pt, align: top + left,
     text(size: 20pt, fill: rgb("#444"))[進めながら、ワークシートの2-1〜2-5を埋める \ 保存のしかたは、配った紙「ことばと困ったとき」 \ AIに聞かれたら、例：「月ごとの合計を一番上に」],
-    text(size: 20pt, fill: rgb("#444"))[早く終わった人は、欲しい画面を1つAIに頼んでみる。 \ 最後に「インターネットのページのように開ける、 \ 1つのファイルでお願い」を付ける（ひな形は貼る文の最後）])
+    text(size: 20pt, fill: rgb("#444"))[早く終わったら、欲しいアプリ・機能を1つ頼んでみる。 \ 最後に「インターネットのページのように開ける、 \ 1つのファイルでお願い」を付ける（ひな形は貼る文の最後）])
 ]
 #slide([報告の3点])[
   #set text(size: 36pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")
@@ -547,7 +624,7 @@
 #chapter(6, "まとめ")
 #slide([今日のまとめ])[
   #pad(left: 5pt)[#align(left)[
-    #text(size: 30pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[欲しい画面は → #text(fill: gd)[AIに頼んで作れる]]
+    #text(size: 30pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[欲しいアプリ・機能は → #text(fill: gd)[AIに頼んで作れる]]
     #v(8pt)
     #pad(left: 40pt, sub[何の画面か / 一番大きく出すもの / 1つのファイルで])
     #v(26pt)
