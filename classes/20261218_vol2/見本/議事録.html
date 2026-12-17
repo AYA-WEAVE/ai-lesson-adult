@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>議事録の保管場所</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;background:#f4f5f7;color:#222;height:100vh;display:flex;flex-direction:column}
+header{background:#2d3e50;color:#fff;padding:12px 20px}
+header h1{font-size:18px;margin:0}
+.wrap{display:flex;flex:1;min-height:0}
+aside{width:360px;background:#fff;border-right:1px solid #ddd;display:flex;flex-direction:column;min-height:0}
+.search{padding:12px;border-bottom:1px solid #e5e5e5;display:grid;gap:8px}
+.search label{font-size:12px;color:#555}
+input,textarea,button{font:inherit}
+input[type=text],input[type=date],textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;background:#fff}
+textarea{min-height:240px;resize:vertical;line-height:1.6}
+.row{display:flex;gap:6px;align-items:center}
+.row input[type=date]{flex:1}
+.btn{padding:8px 14px;border:1px solid #2d3e50;background:#2d3e50;color:#fff;border-radius:6px;cursor:pointer}
+.btn.sub{background:#fff;color:#2d3e50}
+.btn.danger{background:#fff;color:#b42318;border-color:#b42318}
+.btn:disabled{opacity:.5;cursor:default}
+.list{flex:1;overflow-y:auto;margin:0;padding:0;list-style:none}
+.list li button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;padding:12px 14px;cursor:pointer}
+.list li button:hover{background:#f0f4f8}
+.list li button.on{background:#e3ecf7}
+.list .d{font-size:12px;color:#666}
+.list .t{font-weight:600;margin-top:2px}
+.empty{padding:20px;color:#888;font-size:14px}
+main{flex:1;overflow-y:auto;padding:28px 36px;min-width:0}
+.card{background:#fff;border:1px solid #e2e2e2;border-radius:10px;padding:24px 28px;max-width:860px}
+.card h2{margin:0 0 6px;font-size:22px}
+.meta{font-size:13px;color:#666;margin-bottom:16px}
+.body{white-space:pre-wrap;line-height:1.8;font-size:15px;border-top:1px solid #eee;padding-top:16px}
+.actions{margin-top:20px;display:flex;gap:8px}
+.form{display:grid;gap:12px;max-width:860px;background:#fff;border:1px solid #e2e2e2;border-radius:10px;padding:24px 28px}
+.form label{font-size:13px;color:#555;display:grid;gap:4px}
+.msg{color:#b42318;font-size:13px;min-height:1em}
+.hint{color:#888;font-size:12px}
+@media (max-width:760px){.wrap{flex-direction:column}aside{width:100%;max-height:45vh}main{padding:16px}}
+</style>
+</head>
+<body>
+<header><h1>議事録の保管場所</h1></header>
+<div class="wrap">
+  <aside>
+    <div class="search">
+      <label>会議名で探す<input type="text" id="q" placeholder="例：週次定例"></label>
+      <label>日付で探す</label>
+      <div class="row">
+        <input type="date" id="from" title="この日以降">
+        <span>〜</span>
+        <input type="date" id="to" title="この日以前">
+      </div>
+      <div class="row">
+        <button class="btn sub" id="clearFilter">条件をクリア</button>
+        <button class="btn" id="newBtn">＋ 新しい議事録</button>
+      </div>
+    </div>
+    <ul class="list" id="list"></ul>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+const KEY = 'minutes-app-v1';
+const $ = id => document.getElementById(id);
+let minutes = load();
+let selectedId = null;
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function seed(){
+  return [{ id: uid(), date: '2026-12-10', title: '週次定例ミーティング',
+    attendees: '田中、佐藤、鈴木',
+    body: '1. 先週の進捗確認\n2. 年末対応の確認\n\n決定事項\n- 年内リリースは見送り' }];
+}
+function load(){
+  try { const d = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(d) ? d : seed(); }
+  catch(e){ return seed(); }
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(minutes)); }
+
+function filtered(){
+  const q = $('q').value.trim().toLowerCase();
+  const from = $('from').value, to = $('to').value;
+  return minutes
+    .filter(m => !q || m.title.toLowerCase().includes(q))
+    .filter(m => !from || m.date >= from)
+    .filter(m => !to || m.date <= to)
+    .sort((a,b) => b.date.localeCompare(a.date));
+}
+
+function renderList(){
+  const ul = $('list');
+  ul.textContent = '';
+  const items = filtered();
+  if (!items.length){
+    const p = document.createElement('div');
+    p.className = 'empty';
+    p.textContent = '該当する議事録はありません';
+    ul.appendChild(p);
+    return;
+  }
+  items.forEach(m => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    if (m.id === selectedId) b.className = 'on';
+    const d = document.createElement('div'); d.className = 'd'; d.textContent = m.date;
+    const t = document.createElement('div'); t.className = 't'; t.textContent = m.title;
+    b.append(d, t);
+    b.onclick = () => showView(m.id);
+    li.appendChild(b);
+    ul.appendChild(li);
+  });
+}
+
+function showEmpty(){
+  selectedId = null;
+  $('main').innerHTML = '<div class="card"><p class="hint">左の一覧から議事録を選ぶか、「＋ 新しい議事録」で作成してください。</p></div>';
+  renderList();
+}
+
+function showView(id){
+  const m = minutes.find(x => x.id === id);
+  if (!m) return showEmpty();
+  selectedId = id;
+  const main = $('main');
+  main.textContent = '';
+  const card = document.createElement('div'); card.className = 'card';
+  const h = document.createElement('h2'); h.textContent = m.title;
+  const meta = document.createElement('div'); meta.className = 'meta';
+  meta.textContent = '日付：' + m.date + '　　参加者：' + (m.attendees || '未入力');
+  const body = document.createElement('div'); body.className = 'body';
+  body.textContent = m.body || '（本文なし）';
+  const act = document.createElement('div'); act.className = 'actions';
+  const edit = document.createElement('button'); edit.className = 'btn'; edit.textContent = '編集';
+  edit.onclick = () => showForm(id);
+  const del = document.createElement('button'); del.className = 'btn danger'; del.textContent = '削除';
+  del.onclick = () => {
+    if (!confirm('「' + m.title + '」の議事録を削除します。よろしいですか？')) return;
+    minutes = minutes.filter(x => x.id !== id);
+    save(); showEmpty();
+  };
+  act.append(edit, del);
+  card.append(h, meta, body, act);
+  main.appendChild(card);
+  renderList();
+}
+
+function showForm(id){
+  const m = id ? minutes.find(x => x.id === id) : null;
+  selectedId = id || null;
+  const main = $('main');
+  main.textContent = '';
+  const f = document.createElement('div'); f.className = 'form';
+  const title = document.createElement('h2'); title.style.margin = '0';
+  title.textContent = m ? '議事録を編集' : '新しい議事録';
+
+  const mk = (label, el) => { const l = document.createElement('label'); l.textContent = label; l.appendChild(el); return l; };
+  const dateIn = document.createElement('input'); dateIn.type = 'date'; dateIn.value = m ? m.date : new Date().toISOString().slice(0,10);
+  const titleIn = document.createElement('input'); titleIn.type = 'text'; titleIn.placeholder = '例：営業会議'; titleIn.value = m ? m.title : '';
+  const attIn = document.createElement('input'); attIn.type = 'text'; attIn.placeholder = '例：田中、佐藤'; attIn.value = m ? m.attendees : '';
+  const bodyIn = document.createElement('textarea'); bodyIn.placeholder = '議題、発言内容、決定事項、次のアクションなど'; bodyIn.value = m ? m.body : '';
+  const msg = document.createElement('div'); msg.className = 'msg';
+
+  const act = document.createElement('div'); act.className = 'actions';
+  const save_ = document.createElement('button'); save_.className = 'btn'; save_.textContent = '保存';
+  const cancel = document.createElement('button'); cancel.className = 'btn sub'; cancel.textContent = 'キャンセル';
+  cancel.onclick = () => m ? showView(id) : showEmpty();
+  save_.onclick = () => {
+    if (!dateIn.value){ msg.textContent = '日付を入力してください'; return; }
+    if (!titleIn.value.trim()){ msg.textContent = '会議名を入力してください'; return; }
+    const data = { date: dateIn.value, title: titleIn.value.trim(), attendees: attIn.value.trim(), body: bodyIn.value };
+    let newId;
+    if (m){
+      Object.assign(m, data);
+      newId = m.id;
+    } else {
+      newId = uid();
+      minutes.push({ id: newId, ...data });
+    }
+    save();
+    showView(newId);
+  };
+  act.append(save_, cancel);
+
+  f.append(title,
+    mk('日付', dateIn),
+    mk('会議名', titleIn),
+    mk('参加者', attIn),
+    mk('本文', bodyIn),
+    msg, act);
+  main.appendChild(f);
+  titleIn.focus();
+  renderList();
+}
+
+$('q').oninput = renderList;
+$('from').onchange = renderList;
+$('to').onchange = renderList;
+$('clearFilter').onclick = () => { $('q').value = ''; $('from').value = ''; $('to').value = ''; renderList(); };
+$('newBtn').onclick = () => showForm(null);
+
+renderList();
+showEmpty();
+</script>
+</body>
+</html>

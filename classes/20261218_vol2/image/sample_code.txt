@@ -1,0 +1,9 @@
+<header>
+  <h1>営業所別 売上まとめ</h1>
+  <p>2026年11月（架空のデータです）／単位：万円</p>
+</header>
+<main>
+  <section>
+    <h2>営業所ごとの合計</h2>
+    <div class="cards" id="cards"></div>
+  </section>

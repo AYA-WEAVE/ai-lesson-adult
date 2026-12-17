@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>営業所別 売上まとめ（2026年11月・架空データ）</title>
+<style>
+  body { font-family: "Hiragino Sans", "Yu Gothic", sans-serif; background:#f4f6f9; color:#222; margin:0; }
+  header { background:#1f5fa8; color:#fff; padding:20px 28px; }
+  header h1 { margin:0 0 4px; font-size:24px; }
+  header p { margin:0; font-size:14px; opacity:.85; }
+  main { max-width:960px; margin:24px auto; padding:0 16px; }
+  section { background:#fff; border-radius:10px; padding:20px 24px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  h2 { margin:0 0 14px; font-size:18px; border-left:5px solid #1f5fa8; padding-left:10px; }
+  .cards { display:flex; gap:16px; flex-wrap:wrap; }
+  .card { flex:1 1 260px; border:2px solid #dde3ec; border-radius:10px; padding:16px; position:relative; }
+  .card.best { border-color:#e67e22; background:#fff8f0; }
+  .card .name { font-size:15px; color:#555; }
+  .card .total { font-size:28px; font-weight:bold; margin:6px 0; }
+  .card .avg { font-size:13px; color:#777; }
+  .badge { position:absolute; top:-12px; right:12px; background:#e67e22; color:#fff; font-size:12px; padding:3px 10px; border-radius:12px; }
+  .bar-row { display:flex; align-items:center; margin:10px 0; }
+  .bar-label { width:130px; font-size:14px; }
+  .bar-track { flex:1; background:#eef1f5; border-radius:6px; height:26px; overflow:hidden; }
+  .bar-fill { height:100%; background:#5a8fd1; border-radius:6px; }
+  .bar-fill.best { background:#e67e22; }
+  .bar-value { width:110px; text-align:right; font-size:14px; font-weight:bold; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { padding:7px 10px; border-bottom:1px solid #eee; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { background:#f0f4fa; }
+  tfoot td { font-weight:bold; background:#f7f7f7; }
+</style>
+</head>
+<body>
+<header>
+  <h1>営業所別 売上まとめ</h1>
+  <p>2026年11月（架空のデータです）／単位：万円</p>
+</header>
+<main>
+  <section>
+    <h2>営業所ごとの合計</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+  <section>
+    <h2>合計の比較</h2>
+    <div id="bars"></div>
+  </section>
+  <section>
+    <h2>日別売上（万円）</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>日付</th><th>北町営業所</th><th>南川営業所</th><th>東浜営業所</th><th>3所合計</th></tr></thead>
+        <tbody id="rows"></tbody>
+        <tfoot><tr id="foot"></tr></tfoot>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+  const data = {
+    "北町営業所": [182,195,170,210,188,205,230,176,190,215,199,240,160,185,201,222,198,210,175,188,203,217,194,181,226,199,212,170,186,209],
+    "南川営業所": [150,162,178,141,169,155,190,172,160,148,183,176,158,195,167,152,171,185,163,149,178,166,159,188,174,162,153,181,170,164],
+    "東浜営業所": [121,138,127,149,132,144,118,156,129,140,125,151,133,122,146,137,128,142,119,135,131,148,124,139,127,144,136,120,141,130]
+  };
+  const names = Object.keys(data);
+  const days = 30;
+
+  const totals = {};
+  names.forEach(n => totals[n] = data[n].reduce((a, b) => a + b, 0));
+  const best = names.reduce((a, b) => totals[a] >= totals[b] ? a : b);
+  const maxTotal = Math.max(...Object.values(totals));
+  const grand = Object.values(totals).reduce((a, b) => a + b, 0);
+
+  document.getElementById("cards").innerHTML = names.map(n => {
+    const isBest = n === best;
+    return `<div class="card ${isBest ? "best" : ""}">
+      ${isBest ? '<span class="badge">1位</span>' : ""}
+      <div class="name">${n}</div>
+      <div class="total">${totals[n].toLocaleString()} 万円</div>
+      <div class="avg">1日平均 ${Math.round(totals[n] / days).toLocaleString()} 万円</div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("bars").innerHTML = names.map(n => {
+    const isBest = n === best;
+    const pct = (totals[n] / maxTotal * 100).toFixed(1);
+    return `<div class="bar-row">
+      <div class="bar-label">${n}</div>
+      <div class="bar-track"><div class="bar-fill ${isBest ? "best" : ""}" style="width:${pct}%"></div></div>
+      <div class="bar-value">${totals[n].toLocaleString()} 万円</div>
+    </div>`;
+  }).join("");
+
+  const rowsHtml = [];
+  for (let i = 0; i < days; i++) {
+    const cells = names.map(n => `<td>${data[n][i]}</td>`).join("");
+    const dayTotal = names.reduce((s, n) => s + data[n][i], 0);
+    rowsHtml.push(`<tr><td>11/${String(i + 1).padStart(2, "0")}</td>${cells}<td>${dayTotal}</td></tr>`);
+  }
+  document.getElementById("rows").innerHTML = rowsHtml.join("");
+  document.getElementById("foot").innerHTML =
+    `<td>合計</td>` + names.map(n => `<td>${totals[n].toLocaleString()}</td>`).join("") +
+    `<td>${grand.toLocaleString()}</td>`;
+</script>
+</body>
+</html>

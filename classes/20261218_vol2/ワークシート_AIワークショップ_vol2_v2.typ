@@ -38,56 +38,67 @@
 #line(length: 100%, stroke: 1.2pt + gd)
 #v(12pt)
 
-// PART 1(スライド 2.4「ワーク:「食材を用意」のWBSを書く」。10分 = 作る4分 + 見比べる6分)
-#part(1, [「食材を用意」のWBSを書く])
-#v(10pt)
-#label([「食材を用意」の下に、ワークパッケージ(誰がやっても同じ結果になる作業)を手書きで並べる], hint: "足りなければ裏側も使ってよい")
-#v(10pt)
-// 頂点の「食材を用意」は印刷済み。その下は自由に書く
-#block(width: 100%, height: 172pt, stroke: 0.7pt + rgb("#888"), radius: 5pt, clip: true)[
-  #align(top + center)[
-    #v(10pt)
-    #box(fill: rgb("#EAF5ED"), stroke: 1.2pt + g, radius: 5pt, inset: (x: 16pt, y: 6pt),
-      text(size: 11pt, font: FB, weight: "regular")[食材を用意])
-    #v(0pt)
-    #line(angle: 90deg, length: 12pt, stroke: 1.2pt + rgb("#999"))
-  ]
-]
-#v(18pt)
+// 最後のPART 4の予告(手を動かしながら探してもらう)
+#text(size: 9pt, font: FB, fill: gd)[最後に「使う人のことを考えたツール」を設計します。手を動かしながら「こんな画面があったら」を探しておこう]
+#v(12pt)
 
-// PART 2(欄の番号と順は、スライド 6.8「発表のやり方」の話す順番に合わせる)
-#part(2, [グループごとのデータ分析])
+// PART 1(欄の順は、スライド 4.6「報告の3点」の話す順番に合わせる)
+#part(1, [グループごとのデータ分析])
 #v(10pt)
-#label([2-1 データの中身], hint: "1行は何か・いつのデータか")
+#label([1-1 データの中身], hint: "1行は何か・いつのデータか")
 #v(10pt)
 #box-w(36pt, 1)
 #v(10pt)
 #grid(columns: (1fr, 1fr), column-gutter: 12pt,
-  [#label([2-2 何を狙って分析したか], hint: "一言で") #v(10pt) #box-w(60pt, 2)],
-  [#label([2-3 どの出力形式で、どこを見やすくしたか], hint: "出力形式に○") #v(10pt)
-    #block(width: 100%, height: 60pt, stroke: 0.7pt + rgb("#888"), radius: 5pt, inset: (x: 8pt, y: 6pt), align(left, [
-      #text(size: 10pt)[Excel #h(5pt)・#h(5pt) Markdown #h(5pt)・#h(5pt) HTML \ PDF #h(5pt)・#h(5pt) PPTX #h(5pt)・#h(5pt) その他]
-      #v(1fr)
-      #grid(columns: (auto, 1fr), column-gutter: 4pt, align: bottom,
-        text(size: 8pt, fill: gray)[見やすくした点], box(width: 100%, height: 11pt, stroke: (bottom: 0.7pt + rgb("#888"))))]))])
+  [#label([1-2 何を狙って分析したか], hint: "一言で") #v(10pt) #box-w(60pt, 2)],
+  [#label([1-3 どう頼んで、何を一番大きく出したか], hint: "頼み方のくふう") #v(10pt) #box-w(60pt, 2)])
 #v(10pt)
 #grid(columns: (1fr, 1fr), column-gutter: 12pt,
-  [#label([2-4 分かったこと], hint: "3行で。根拠の数字も") #v(10pt) #box-w(84pt, 3)],
-  [#label([2-5 追加で調べたい項目]) #v(10pt) #box-w(84pt, 3)])
+  [#label([1-4 分かったこと], hint: "3行で。根拠の数字も") #v(10pt) #box-w(84pt, 3)],
+  [#label([1-5 追加で調べたい項目]) #v(10pt) #box-w(84pt, 3)])
 #v(18pt)
 
-// PART 3(最後のスライド「次のアクション」で書く)
-#part(3, [次のアクション])
+// PART 2(スライド 5.2「次のアクション」で書く)
+#part(2, [次のアクション])
 #v(10pt)
 #grid(columns: (auto, 1fr), column-gutter: 8pt, row-gutter: 10pt, align: bottom,
   text(size: 9pt)[いつ], underline(),
-  text(size: 9pt)[何のデータで], underline(),
+  text(size: 9pt)[何を使って（データ、問題、議事録など）], underline(),
   text(size: 9pt)[何を見える化するか], underline())
 #v(18pt)
 
-// PART 4
-#part(4, [感想・メモ])
+// PART 3(感想。スライド 6.3 の最後で書く。紙の上では PART 4 の前に置いてある)
+#part(3, [感想・メモ])
 #v(10pt)
-#label([今日やってみて、どうだったか？ ほかにメモがあれば])
+#label([今日やってみて、どうだったか？ ほかにメモがあれば], hint: "最後に書く")
 #v(10pt)
-#box-w(78pt, 2)
+#box-w(38pt, 1)
+#v(18pt)
+
+// PART 4(スライド 6.2「ワーク:使う人のことを考えたツール設計」。8分 = 例を見る1分 + 書く4分 + 隣と読み合う3分)
+#part(4, [使う人のことを考えたツール設計])
+#v(10pt)
+#label([「誰かが使う前提で、こんな画面があったら」を手書きで書く。会社名や人の名前は書かない], hint: "短くてよい")
+#v(10pt)
+// 上の四角 = ツールと使う人、下の3つ = 使う人が見たいもの(上の四角から下の3つに分ける形)
+#let tree = 1.2pt + rgb("#999")
+#let field(t) = grid(columns: (auto, 1fr), column-gutter: 6pt, align: bottom,
+  text(size: 9pt)[#t], underline())
+#block(width: 100%, stroke: 0.7pt + rgb("#888"), radius: 5pt, inset: (x: 10pt, y: 10pt))[
+  #align(center, block(width: 80%, fill: rgb("#EAF5ED"), stroke: 1.2pt + g, radius: 5pt, inset: (x: 10pt, top: 4pt, bottom: 9pt),
+    align(left, [#field[ツールの名前] #v(6pt) #field[使う人は誰？] #v(6pt) #field[いつ使う？ 何に困っている？]])))
+  #block(width: 100%, height: 16pt, {
+    place(top + left, dx: 50%, line(angle: 90deg, length: 8pt, stroke: tree))
+    place(top + left, dx: 100% / 6, dy: 8pt, line(length: 100% * 2 / 3, stroke: tree))
+    for x in (100% / 6, 50%, 500% / 6) { place(top + left, dx: x, dy: 8pt, line(angle: 90deg, length: 8pt, stroke: tree)) }
+  })
+  #grid(columns: (1fr, 1fr, 1fr), inset: (x: 5pt),
+    ..(("①", "一番大きく出すもの"), ("②", "次に見たいもの"), ("③", "その次に見たいもの")).map(((n, t)) => block(width: 100%, height: 56pt, stroke: 1.2pt + g, radius: 5pt, inset: 6pt,
+      align(top + left, text(size: 8pt, fill: gray)[#n #t]))))
+]
+#v(8pt)
+#text(size: 8.5pt)[コツ：「見やすく」ではなく、使う人が一番見たいものを「一番上に大きく」のように書く]
+#v(5pt)
+#text(size: 8.5pt)[思いつかない人は1つ選び、自分の仕事に合わせて直す：会議の議事録を溜めておく場所 ・ 営業所の売上まとめ ・ 勉強用の問題集]
+#v(5pt)
+#text(size: 8.5pt)[隣の人に、使う人の立場で読んでもらう　　□ 使う人が助かると思った]
