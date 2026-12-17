@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>STEPごとのプロンプト集 | AIワークショップ vol.2</title>
+<style>
+  :root { --g: #6CB67F; --gd: #2F7A48; --ink: #222; --mute: #666; --line: #d9d9d9; --bg: #f6faf7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; line-height: 1.7;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif; }
+  header { border-bottom: 3px solid var(--g); padding: 28px 20px 18px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 26px; color: var(--ink); }
+  .lead { margin: 0; color: var(--mute); font-size: 15px; }
+  main { padding: 24px 20px 60px; }
+  .how { background: var(--bg); border-left: 5px solid var(--g); padding: 12px 16px; margin: 0 0 28px; font-size: 15px; }
+  .how b { color: var(--gd); }
+  section.card { margin: 0 0 36px; }
+  h2 { font-size: 20px; margin: 0 0 4px; color: var(--gd); }
+  h2 .tag { display: inline-block; background: var(--g); color: #fff; border-radius: 4px; padding: 0 9px; margin-right: 8px; font-size: 16px; }
+  .when { margin: 0 0 10px; color: var(--mute); font-size: 14px; }
+  .box { position: relative; border: 1.5px solid var(--g); border-radius: 10px; background: #fff; }
+  .box pre { margin: 0; padding: 16px 18px 18px; white-space: pre-wrap; word-break: break-word;
+    font-family: inherit; font-size: 16px; line-height: 1.85; }
+  .bar { display: flex; justify-content: flex-end; padding: 8px 10px 0; }
+  button.copy { cursor: pointer; border: 0; border-radius: 8px; background: var(--gd); color: #fff;
+    font-size: 15px; font-weight: 700; padding: 9px 20px; font-family: inherit; }
+  button.copy:hover { background: #256239; }
+  button.copy.done { background: var(--g); }
+  button.copy:focus-visible { outline: 3px solid #f1b43c; outline-offset: 2px; }
+  .note { margin: 10px 0 0; font-size: 14px; color: var(--mute); }
+  .ph { background: #fff3d1; border-radius: 3px; padding: 0 2px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
+  footer { border-top: 1px solid var(--line); padding: 14px 20px; color: #888; font-size: 12px; text-align: right; }
+  @media (max-width: 560px) { h1 { font-size: 22px; } .box pre { font-size: 15px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>STEPごとのプロンプト集</h1>
+  <p class="lead">AIワークショップ vol.2 ／ データ分析ダッシュボードを、AIを使って作ってみよう</p>
+</div></header>
+
+<main><div class="wrap">
+  <p class="how"><b>使い方：</b>「コピー」ボタンを押すと、枠の中の文が全部コピーされます。AIのチャットに貼り付けて送ってください。見出しは貼りません。</p>
+
+  <section class="card" id="step2">
+    <h2><span class="tag">STEP 2</span>CSVを添付して、貼る</h2>
+    <p class="when">配られたデータ（CSV）を、先にAIのチャットに添付してから貼ります。</p>
+    <div class="box">
+      <div class="bar"><button class="copy" type="button" data-target="p-step2">コピー</button></div>
+<pre id="p-step2">添付のCSVを読んで、
+①1行が何か、期間、行数
+②各列の意味と単位
+③数字のはずなのに文字扱いの列、空欄（0とは区別して）
+分からないことは『分からない』と書いて</pre>
+    </div>
+  </section>
+
+  <section class="card" id="step3">
+    <h2><span class="tag">STEP 3以降</span>STEP 2が終わったら、同じチャットに貼る</h2>
+    <p class="when">新しいチャットではなく、STEP 2と同じチャットに貼ります。あとはAIの案内に従って、1つずつ進めます。</p>
+    <div class="box">
+      <div class="bar"><button class="copy" type="button" data-target="p-step3">コピー</button></div>
+<pre id="p-step3">ここから、次の順で分析を進めたい。1回に1つだけ案内して。
+狙いを決める → ダッシュボードを作る → HTMLを開く →
+数字を確かめる → 直す → 分かったことをまとめる
+私が「できた」と言うまで、次へ進まないで。作るものは、あなたが作って。
+最初に、私のPCがMacかWindowsかを聞いて。
+専門用語は使わないで。使うときは、ひとことで説明して。
+ダッシュボードを作る前に、一番大きく出すものを私に聞いて。
+ダッシュボードは、インターネットのページのように開ける、1つのファイルで作って。
+インターネットにつながなくても開けるようにして。
+画面の上に、確かめ用の数字（合計・最大など）を出して。直しても、数字は変えないで。</pre>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="card" id="own">
+    <h2><span class="tag">おまけ</span>自分の欲しいアプリ・機能を頼むとき</h2>
+    <p class="when">早く終わった人向け。コピーしたあと、<span class="ph">（　）の中を、かっこごと自分の言葉</span>に書き換えてから貼ります。</p>
+    <div class="box">
+      <div class="bar"><button class="copy" type="button" data-target="p-own">コピー</button></div>
+<pre id="p-own">（何のアプリか）を作って。
+（一番大きく出すもの）を、一番上に大きく出して。
+インターネットのページのように開ける、1つのファイルでお願い。</pre>
+    </div>
+    <p class="note">例：「会議の議事録を溜めておくアプリを作って。決定事項を、一番上に大きく出して。インターネットのページのように開ける、1つのファイルでお願い。」</p>
+  </section>
+</div></main>
+
+<footer>©2026 AYA WEAVE All Rights Reserved</footer>
+
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  document.querySelectorAll('button.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = document.getElementById(btn.dataset.target).textContent;
+      copyText(text).then(function (ok) {
+        btn.textContent = ok ? 'コピーしました ✓' : 'コピーできません。枠の文を選んでコピーしてください';
+        btn.classList.toggle('done', ok);
+        setTimeout(function () { btn.textContent = 'コピー'; btn.classList.remove('done'); }, 2500);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
