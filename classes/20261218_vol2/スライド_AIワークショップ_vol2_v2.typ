@@ -132,11 +132,6 @@
   #big-img[「#text(fill: gd)[見える形]」にして、#text(fill: gd)[他の人に説明]できる]
   #v(20pt)
   #image("image/flow.svg", width: 62%)
-  #v(-14pt)
-  // 図の3つの箱の中心(260:380:260)に、短い説明をそろえる
-  #block(width: 62%, grid(columns: (260fr, 380fr, 260fr), align: center,
-    text(size: 22pt, fill: rgb("#555"))[表のデータ], [],
-    text(size: 22pt, fill: rgb("#555"))[数字をまとめた画面]))
 ]
 
 #slide([最初の準備])[
@@ -172,120 +167,17 @@
     [#image("image/machine.svg", width: 100%) #sub-img[機械]])
 ]
 // ===== 第2章 =====
-#chapter(2, "欲しい画面は、\nAIに頼んで作れる")
-
-// 完成画面の見本。左の写真は、右の一言を頼んで出てきたもの(中身は直していない)。
-// 実物は 見本/ の HTML。チェックシートの写真は、2つチェックを入れた状態
-#let sample(title, img, point, ask) = dense(title, {
-  v(4pt)
-  grid(columns: (750pt, 1fr), column-gutter: 30pt, align: top + left,
-    box(stroke: 1pt + rgb("#ccc"), image(img, width: 100%)),
-    {
-      text(size: 28pt, font: FB, fill: gd, point)
-      v(18pt)
-      text(size: 21pt, font: FB)[頼んだ一言]
-      v(6pt)
-      text(size: 21pt, fill: rgb("#333"), ask)
-      v(14pt)
-      text(size: 16pt, fill: rgb("#666"))[作ったAI：Claude Haiku 5.5 \ この一言を頼んで、直していない]
-    })
-})
-#sample([資格の勉強用の問題集], "image/sample_quiz.png",
-  [みんなで1問、\ 答えてみる],
-  [情報の扱いを勉強する \ 4択の練習問題を5問作って。 \ 選ぶとすぐ正解と理由が出て、 \ 最後に点数が出るようにして。 \ インターネットのページのように \ 開ける、1つのファイルでお願い])
-#sample([会議の準備チェックシート], "image/sample_check.png",
-  [チェックすると、\ 残りの数が変わる],
-  [会議の準備の \ チェックシートを作って。 \ チェックを入れると、 \ 残りがいくつか \ 大きく分かるようにして。 \ インターネットのページのように \ 開ける、1つのファイルでお願い])
-#sample([パン屋の売上まとめ], "image/sample_bakery.png",
-  [数字はすべて\ 作りもの],
-  [架空のパン屋の \ 1か月分の売上を作って、 \ 今月の合計と一番売れたパンが \ ひと目で分かる画面にして。 \ インターネットのページのように \ 開ける、1つのファイルでお願い])
-
-#dense([これがHTMLです])[
-  #lead[さっきの3つは、全部 #text(fill: gd)[HTML]]
-  #v(4pt)
-  #txt[HTML ＝ 開くと、色や表やボタンのある画面になるファイル]
-  #v(12pt)
-  #grid(columns: (1.15fr, 80pt, 0.85fr), align: horizon + center,
-    block(width: 100%, height: 200pt, clip: true, inset: 12pt, stroke: 1pt + rgb("#ddd"), {
-      set align(top + left)
-      set par(leading: 0.5em)
-      show raw: set text(font: ("Menlo", "Hiragino Sans"), size: 13pt, fill: rgb("#999"))
-      raw(block: true, read("image/sample_code.txt"))
-    }),
-    text(size: 48pt, fill: g)[→],
-    box(stroke: 1pt + rgb("#ccc"), image("image/sample_html.png", width: 100%)))
-  #v(14pt)
-  #grid(columns: (1fr, auto), align: horizon,
-    txt[中の記号は読まなくてよい。書くのはAI],
-    text(size: 32pt, font: FB, fill: gd)[今日覚える言葉は、これ1つ])
-]
-
-#slide([AIが出せるもの])[
-  #big[AIが出せるのは、画像・動画……でも一番は#text(fill: gd)[文字]]
+#chapter(2, "「WBS」という手法とは？")
+#slide([WBSとは])[
+  #big[Work Breakdown Structure]
   #v(10pt)
-  #sub[「文字で表せるものなら何でも」作れる]
+  #sub-img[= 構造的に分割された仕事#cite("wbs")\ 誰がやっても同じ具体的な作業まで細分化する\ 出題の可能性：ITパスポート・SPI]
 ]
-// この章だけで使う部品(共通定義は触らず、この章の中だけで使う)
-// 矢印でつなぐフローチャート(枠なし)。文字は中央そろえ、間に緑の下向き矢印を置く
-#let darrow = box(width: 28pt, height: 36pt, {
-  place(top + left, dx: 12.5pt, line(start: (0pt, 0pt), end: (0pt, 24pt), stroke: 3pt + g))
-  place(top + left, polygon(fill: g, (0pt, 22pt), (28pt, 22pt), (14pt, 36pt)))
-})
-#let flow(..nodes) = {
-  let items = ()
-  for (k, n) in nodes.pos().enumerate() {
-    if k > 0 { items.push(darrow) }
-    items.push(text(size: 26pt, fill: rgb("#333"), n))
-  }
-  grid(columns: (1fr,), row-gutter: 11pt, align: center, ..items)
-}
-
-#dense([「文字」が出せるということは])[
-  #align(center)[
-    #lead[プログラムも作れる]
-    #v(24pt)
-    #gh[作れる理由]
-    #v(16pt)
-    #flow(
-      [プログラミングで作る成果物は\ 文字でできている],
-      [文字の連なりを出力するのは\ AIの得意分野],
-      [実体も計測もいらない\ 文字を書くだけで仕事が成る])
-  ]
-]
-
-#slide([見せ方の選び方])[
-  #align(center)[
-    #set text(size: 24pt)
-    #table(columns: (auto, auto), inset: 12pt, stroke: 1pt + g, align: left,
-      table.header([*伝えたい中身*], [*見せ方*]),
-      [たくさんの数字], [Excel],
-      [短いまとめ], [Markdown],
-      [長めのまとめ], [PDF・PowerPoint],
-      [色やグラフで見せたい], [HTML])
-    #v(14pt)
-    #sub-img[Markdown ＝ 記号で見出しや箇条書きを作る書き方]
-    #v(4pt)
-    #sub-img[AIが文字を書く → 開くと、きれいな見た目になる]
-  ]
-]
-// 各サービスのアイコン(傾きは make_icons.py で付与済み、各150pt四方以内)
-#place(top + left, dx: 55.0pt, dy: 95.0pt, image("image/icon_excel.png", width: 150.0pt))
-#place(top + left, dx: 30.0pt, dy: 250.0pt, image("image/icon_markdown.png", width: 150.0pt))
-#place(top + left, dx: 5.0pt, dy: 430.0pt, image("image/icon_pptx.png", width: 150.0pt))
-#place(top + left, dx: 846.5pt, dy: 90.0pt, image("image/icon_pdf.png", width: 127.0pt))
-#place(top + left, dx: 960.0pt, dy: 290.0pt, image("image/icon_html.png", width: 150.0pt))
-// ===== 第3章 =====
-#chapter(3, "「WBS」という手法とは？")
-#dense([WBSとは])[
-  #lead[WBS ＝ 大きな仕事を、小さな作業に分けて書き出した図]
-  #v(4pt)
-  #txt[Work Breakdown Structure：誰がやっても同じ具体的な作業まで細分化する#cite("wbs")]
-  #v(12pt)
-  #align(center)[
-    #image("image/wbs_curry_plain.svg", width: 920pt)
-    #v(6pt)
-    #text(size: 24pt, fill: rgb("#777"))[出典:#cite("wbs")]
-  ]
+#refnote("wbs")
+#slide([WBSの最終形態])[
+  #image("image/wbs_curry_plain.svg", width: 1024pt)
+  #v(6pt)
+  #text(size: 24pt, fill: rgb("#777"))[出典:#cite("wbs")]
 ]
 #refnote("wbs")
 
@@ -299,55 +191,101 @@
       [切る], [玉ねぎは皮をむいて、くし切りにする],
       [炒める], [玉ねぎがしんなりするまで、中火で炒める]),
     [
-      #gh[分け終わりの目安#cite("wbs")]
+      #gh[ワークパッケージの条件#cite("wbs")]
       #v(14pt)
-      #bl(size: 24pt, [誰がやっても同じ結果になる], [1人か少人数で実行できる], [終わったか確かめられる])
+      #bl(size: 24pt, [誰がやっても同じ結果になる], [1人か1チームで実行できる], [終わったか確かめられる])
     ])
   #v(36pt)
-  #text(size: 30pt, font: FB, fill: gd)[AIへの頼み方も同じ]
-  #v(10pt)
-  #txt[「見やすく」より「残りの数を一番上に大きく」]
+  #text(size: 30pt, font: FB, fill: gd)[作業の分割の終点 = ワークパッケージ]
 ]
 #refnote("wbs")
-#dense([ワーク：欲しいのに、世の中にない道具])[
-  #lead[「こんな画面があったら助かる」で十分]
-  #v(4pt)
-  #txt[ワークシートPART 1（手書き）　会社名や人の名前は書かない]
-  #v(10pt)
+#dense([ワーク：「食材を用意」のWBSを書く])[
+  #lead[ワークシートPART 1（手書き）]
+  #v(24pt)
   #cols((2fr, 1fr),
+    nl(size: 24pt, gap: 18pt,
+      [一番上の「食材を用意」は、ワークシートに印刷してある],
+      [その下に、ワークパッケージを並べて書く],
+      [「誰がやっても同じ結果になる」ところまで細かくする],
+      [1つ1つが、1人でできる作業か確かめる],
+      [隣の人のと見比べて\ 「本当に食材がそろうか」を確かめて足す]),
     [
-      #nl(size: 24pt, gap: 12pt,
-        [一番上に、欲しい道具の名前を書く],
-        [いつ使うか、何に困っているかを書く],
-        [下の3つの四角に、\ 画面に出してほしいものを書く],
-        [隣の人に読んでもらい、\ 同じ画面が思い浮かぶか確かめる])
-      #v(20pt)
-      #text(size: 22pt, font: FB, fill: gd)[例：会議の抜けもれチェック]
-      #v(8pt)
-      #text(size: 22pt, fill: rgb("#333"))[困っていること：直前に忘れ物に気づく \ ① 残りの数を大きく　② やることの一覧　③ 終わった印]
-    ],
-    [
-      // この列は行が多いので、段落の自動の間を詰めて、v() で間を決める
-      #set block(spacing: 6pt)
-      #set par(spacing: 6pt)
       #gh[時間：全体で10分]
       #v(10pt)
-      #bl(size: 24pt, gap: 12pt, [例を見る：1分], [書く：5分], [隣と読み合う：4分])
-      #v(22pt)
-      #text(size: 24pt, font: FB, fill: gd)[思いつかない人は1つ選び、\ 自分の仕事に合わせて直す]
+      #bl(size: 24pt, [作る：4分], [見比べて足す：6分])
+      #v(26pt)
+      #gh[メモ]
       #v(10pt)
-      #bl(size: 24pt, gap: 12pt, [勉強用の問題集], [抜けもれチェック], [当番の一覧])
+      #text(size: 24pt, fill: rgb("#333"))[書く場所が足りないとき\ = 裏側も使用可]
     ])
 ]
-// ===== 第4章 =====
-#chapter(4, "AIを使う上で大切なこと")
+#slide([WBSの2種類])[
+  #pad(left: 4pt)[#align(left)[
+    #big[プロセスWBS] \
+    #sub[大まかに全体の流れを明らかにする]
+    #v(90pt)
+    #big[成果物WBS] \
+    #sub[作りたいものから逆算する]
+  ]]
+]
+
+#dense([WBSの2種類の比較])[
+  #lead[目的・使う場面・分け方の違い]
+  #v(24pt)
+  #tbl((auto, 1fr, 1fr),
+    th[比べる点], th[プロセス型], th[成果物型],
+    [目的], [大まかな全体の流れを明らかにする], [作りたいものから逆算する],
+    [使う場面], [全体の流れをつかむとき], [もう少し小規模なところ],
+    [分け方], [工程（段階）ごとに分ける], [完成品を、必要な作業まで分ける],
+    [例], [企画 → 設計 → 開発 → 試験], [カレー → 材料／調理／ごはん])
+  #v(26pt)
+  #txt[カレーのWBS = #text(fill: gd, font: FB)[成果物WBS]　／　一番下の四角（葉）= ワークパッケージ]
+]
+#slide([WBSの長所と短所])[
+  #pad(left: 4pt)[#align(left)[
+    #text(size: 36pt, fill: gd, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[長所] \
+    #sub[作業の進み具合の管理しやすさ]
+    #v(40pt)
+    #text(size: 60pt, fill: rgb("#8A6100"), font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[短所] \
+    #text(size: 36pt, fill: rgb("#555"))[時系列（何を同時にやるか・何を待つか）の分かりにくさ]
+  ]]
+]
+
+#dense([長所の実践例])[
+  #lead[細かい分割 → 進み具合の把握]
+  #v(70pt)
+  #stack(dir: ltr, spacing: 10pt, ..range(10).map(k => box(width: 60pt, height: 60pt, radius: 6pt, fill: if k < 5 { g } else { white }, stroke: 2pt + g)))
+  #v(18pt)
+  #text(size: 28pt, font: FB, fill: gd)[全10作業のうち、5つ完了 → あと半分]
+  #v(110pt)
+  #text(size: 28pt, font: FB, fill: rgb("#8A6100"))[短所]#txt[　WBSには時系列（同時・待ち）が出ない → ガントチャートで補う]
+]
+#slide([短所を補うガントチャート])[
+  #image("image/gantt.svg", width: 1024pt)
+  #sub-img[同時・順次を決めて並べた図]
+]
+
+
+#dense([ガントチャートの読み方])[
+  #lead[縦 = ワークパッケージ（WBSの葉）　／　横 = 一定の単位の時間]
+  #v(26pt)
+  #nl(gap: 20pt,
+    [#text(font: FB)[順番がある作業] \ #text(size: 24pt)[「洗って切る」→「炒める」（切った野菜が前提）]],
+    [#text(font: FB)[並行できる作業] \ #text(size: 24pt)[「米を研ぐ・炊く」= 所要時間が長い・後続は盛り付けのみ → 同時進行が可能]])
+  #v(34pt)
+  #text(size: 30pt, font: FB, fill: gd)[WBS = 何をやるか　／　ガントチャート = いつ、どの順で]
+  #v(8pt)
+  #txt[WBS + ガントチャート = 物事を遂行するための「作業分割の考え方」]
+]
+// ===== 第3章 =====
+#chapter(3, "AIを使う上で大切なこと")
 #slide([AI活用 3箇条])[
   #set text(size: 36pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")
   #pad(left: 4pt)[#align(left)[
     #set par(leading: 0.6em)
     #grid(columns: (auto, 1fr), row-gutter: 24pt, column-gutter: 20pt, align: top + left,
       text(fill: g, size: 48pt, top-edge: "bounds")[1], text(top-edge: "bounds")[個人情報をマスキングする \ #text(size: 24pt, fill: rgb("#555"))[個人を特定できない形に加工してから渡す]],
-      text(fill: g, size: 48pt, top-edge: "bounds")[2], text(top-edge: "bounds")[持ち出してよいデータか確認する \ #text(size: 24pt, fill: rgb("#555"))[• AIに入力してよいか \ • 印刷してよいか \ • 撮影してよいか \ • 生データ（元のままのデータ）をそのまま使ってよいか]],
+      text(fill: g, size: 48pt, top-edge: "bounds")[2], text(top-edge: "bounds")[持ち出してよいデータか確認する \ #text(size: 24pt, fill: rgb("#555"))[• AIに入力してよいか \ • 印刷してよいか \ • 撮影してよいか \ • 生データをそのまま使ってよいか]],
       text(fill: g, size: 48pt, top-edge: "bounds")[3], text(top-edge: "bounds")[「入力を学習に使う」をOFFにする \ #text(size: 24pt, fill: rgb("#555"))[使う前にAIの設定画面で確認 \ OFFでも、AIの会社には送られる]])]]
 ]
 
@@ -389,18 +327,150 @@
     grid.vline(x: 1, stroke: 1pt + g), grid.vline(x: 2, stroke: 1pt + g),
     nm([Gemini]), nm([ChatGPT]), nm([Claude]),
     pic("image/setting_gemini.png", 250pt), pic("image/setting_chatgpt.png", 100%), pic("image/setting_claude.png", 100%),
-    cap([図の2つの四角を空にする], raw("myactivity.google.com/product/gemini")),
-    cap([「モデル改善に協力する」をOFFに], raw("chatgpt.com/settings/data-controls")),
-    cap([「Help improve our AI models」\ （モデルの改善に協力する）をOFFに], raw("claude.ai/new#settings/data-privacy-controls")))))
+    cap([画像のチェックをすべてOFFに], raw("myactivity.google.com/product/gemini")),
+    cap([「モデルの改善に協力する」をOFFに], raw("chatgpt.com/settings/data-controls")),
+    cap([「モデルの改善に協力する」をOFFに], raw("claude.ai/new#settings/data-privacy-controls")))))
 ]
 
+// ===== 第4章 =====
+#chapter(4, "AIが出せるもの / 出せないもの")
 
-// ===== 第5章 =====
-#chapter(5, "AIを使ってデータ分析")
+#slide([AIが出せるもの])[
+  #big[AIが出せるのは、画像・動画……でも一番は#text(fill: gd)[文字]]
+  #v(10pt)
+  #sub[「文字で表せるものなら何でも」作れる]
+]
+// 4章用の部品(共通定義は触らず、この章の中だけで使う)
+// 矢印でつなぐフローチャート(枠なし)。文字は中央そろえ、間に緑の下向き矢印を置く
+#let darrow = box(width: 28pt, height: 36pt, {
+  place(top + left, dx: 12.5pt, line(start: (0pt, 0pt), end: (0pt, 24pt), stroke: 3pt + g))
+  place(top + left, polygon(fill: g, (0pt, 22pt), (28pt, 22pt), (14pt, 36pt)))
+})
+#let flow(..nodes) = {
+  let items = ()
+  for (k, n) in nodes.pos().enumerate() {
+    if k > 0 { items.push(darrow) }
+    items.push(text(size: 26pt, fill: rgb("#333"), n))
+  }
+  grid(columns: (1fr,), row-gutter: 11pt, align: center, ..items)
+}
+// Tips用の節。節番号を使わず、カウンタも進めない(番号の位置に「Tips」を置く)
+#let tips-dense(title, body) = {
+  pagebreak(weak: true)
+  text(size: 64pt, font: FB, weight: "regular", fill: g)[Tips]
+  h(14pt)
+  box(width: 26pt, height: 64pt, place(top + left, line(start: (4pt, 65pt), end: (22pt, 1pt), stroke: 4pt + g)))
+  h(14pt)
+  text(size: 48pt, font: FB, weight: "regular")[#title]
+  v(16pt)
+  pad(left: 5pt, { set par(leading: 0.55em); body })
+}
+
+#dense([「文字」が出せるということは])[
+  #cols((1fr, 1fr),
+    [
+      #align(center)[#lead[プログラム]]
+      #v(10pt)
+      #align(center)[#gh[作れる理由]]
+      #v(12pt)
+      #flow(
+        [プログラミングで作る成果物は\ 文字でできている],
+        [文字の連なりを出力するのは\ AIの得意分野],
+        [実体も計測もいらない\ 文字を書くだけで仕事が成る])
+    ],
+    [
+      #align(center)[#lead[別のAIへの指示]]
+      #v(10pt)
+      #align(center)[#gh[作れる理由]]
+      #v(12pt)
+      #flow(
+        [AIに指示を出すとき\ 手入力の文字を渡している],
+        [文字を出せるAIなら\ 別のAIにも指示を出せる],
+        [自分で回り続けるループになる],
+        text(font: FB, weight: "regular", fill: gd)[AIエージェントの原理])
+    ])
+]
+#tips-dense([AIエージェントの動き方])[
+  #grid(columns: (1.15fr, 0.85fr), column-gutter: 10pt, align: horizon,
+    nl(size: 24pt, gap: 14pt,
+      [入力：人が外から与えるきっかけ],
+      [処理：AIが入力を処理する],
+      [ツール呼び出し：処理結果を見て\ 必要なツールを呼ぶ \ #text(size: 20pt, fill: rgb("#555"))[例）Googleドライブにつなぐ \ 　　ToDoをまとめる \ 　　Figmaにつなぐ]],
+      [検査：ツールの結果と処理内容を見て\ AIが確認する],
+      [終了：検査に通れば、文字が手元に届く\ 通らなければ、入力に戻してもう一度]),
+    image("image/agent_loop.svg", height: 430pt))
+]
+#chapter(5, "AIの出力を\n見えやすくするには")
+#slide([AIの出力を読むのがしんどい理由は？])[
+  #big[AIが返した文字を、#text(fill: gd)[そのまま]見ているから]
+  #v(10pt)
+  #sub[長さではなく、構造化されて整っているかの問題]
+]
+
+#dense([見にくい理由は「ただ長いから」ではない])[
+  #let bar(w, c: rgb("#c9c9c9"), h: 8pt) = rect(width: w, height: h, fill: c, radius: 2pt)
+  #cols((1fr, 1fr),
+    [
+      #gh[そのまま出力]
+      #v(12pt)
+      #stack(dir: ttb, spacing: 10pt, ..(100%, 96%, 100%, 90%, 100%, 98%, 100%, 72%, 100%, 94%, 100%, 60%).map(w => bar(w)))
+    ],
+    [
+      #gh[構造化された出力]
+      #v(12pt)
+      #bar(60%, c: g, h: 18pt)
+      #v(14pt)
+      #stack(dir: ttb, spacing: 10pt, ..(80%, 70%, 76%).map(w => grid(columns: (22pt, 1fr), text(size: 14pt, fill: g)[●], bar(w))))
+      #v(16pt)
+      #grid(columns: (1fr, 1fr, 1fr), column-gutter: 6pt, row-gutter: 6pt, ..range(9).map(k => rect(width: 100%, height: 16pt, fill: if k < 3 { gl } else { rgb("#f1f1f1") }, radius: 2pt)))
+    ])
+  #v(30pt)
+  #lead[文字の連続を見るからわかりにくいが、\ #text(fill: gd)[構造化された出力]にすればもっと見やすくなる]
+]
+#slide([構造化されたデータとは])[
+  #align(center)[
+    #set text(size: 24pt)
+    #table(columns: (auto, auto), inset: 12pt, stroke: 1pt + g, align: left,
+      table.header([*扱うデータ*], [*表示方法*]),
+      [巨大な数値列], [Excel],
+      [端的な要約], [Markdown],
+      [大きめの要約], [PDF・PPTX],
+      [グラフィカルな表示], [HTML])
+    #v(10pt)
+    #sub-img[文字を出力 → Markdown・HTML → きれいな見た目で見る]
+  ]
+]
+// 各サービスのアイコン(傾きは make_icons.py で付与済み、各150pt四方以内)
+#place(top + left, dx: 55.0pt, dy: 95.0pt, image("image/icon_excel.png", width: 150.0pt))
+#place(top + left, dx: 30.0pt, dy: 250.0pt, image("image/icon_markdown.png", width: 150.0pt))
+#place(top + left, dx: 5.0pt, dy: 430.0pt, image("image/icon_pptx.png", width: 150.0pt))
+#place(top + left, dx: 846.5pt, dy: 90.0pt, image("image/icon_pdf.png", width: 127.0pt))
+#place(top + left, dx: 960.0pt, dy: 290.0pt, image("image/icon_html.png", width: 150.0pt))
+
+#dense([それぞれの特徴])[
+  #lead[データの種類で、見せ方を選ぶ]
+  #v(20pt)
+  #tbl((auto, auto, 1fr, 1fr), size: 22pt,
+    th[扱うデータ], th[表示方法], th[例], th[向く理由],
+    [巨大な数値列], [Excel], [前回のマイツール検証で使った\ 膨大な数値データ・取引データ], [並べ替えや集計ができる],
+    [端的な要約], [Markdown], [3行の要約、メモ], [軽くて、見出しと\ 箇条書きが作れる],
+    [大きめの要約], [PDF・PPTX], [スライド形式のまとめ], [ページで区切って渡せる],
+    [グラフィカルな表示], [HTML], [ダッシュボード], [知りたい情報を\ 知りたい形で見せられる])
+]
+#dense([Tips: 各データの中身は文字だった！])[
+  #show raw: set text(font: ("Menlo", "Hiragino Sans"), size: 21pt)
+  #lead[文字を出力できるAIは、これらを作れる]
+  #v(24pt)
+  #cols((1fr, 1fr, 1fr),
+    [#gh[Markdown] #v(10pt) #raw(block: true, "# 売上のまとめ\n- 3月が最大\n- 前年比 +5%") #v(10pt) #text(size: 22pt, fill: rgb("#555"))[見出しと箇条書き]],
+    [#gh[HTML] #v(10pt) #raw(block: true, "<h1>売上のまとめ</h1>\n<ul>\n  <li>3月が最大</li>\n</ul>") #v(10pt) #text(size: 22pt, fill: rgb("#555"))[ブラウザで開くと\ 見た目になる]],
+    [#gh[CSV] #v(10pt) #raw(block: true, "月,売上\n1,120\n2,150\n3,180") #v(10pt) #text(size: 22pt, fill: rgb("#555"))[Excelで開くと\ 表になる]])
+]
+#chapter(6, "AIを使ってデータ分析")
 #slide([今回のお題])[
   #big[AIでデータ分析 → 他の人に報告]
   #v(10pt)
-  #sub[どんな見せ方で、何が分かったか\ 別のデータを扱った人にも、見て分かる形に]
+  #sub[どんな知見を、どんな出力から得たか\ 自分だけでなく、他のチームの人にも見られる形に]
   #v(14pt)
   #grid(columns: 2, column-gutter: 40pt,
     sub[データ:グループごとに別のデータ],
@@ -432,8 +502,8 @@
   #tbl((250pt, 220pt, 200pt, 1fr), size: 22pt,
     th[グループ], th[1行は何か], th[時間の単位], th[注意],
     [1　感染者発生状況], [1日分の新規\ 感染者数（人）\ ALL = 全国合計], [日\ （2020/1/16〜\ 2023/5/8）], [月曜は火〜金の約半分／連休中も少ない\ 2020・2023年は途中の年\ 人口で割っていない／0は「報告が0」],
-    [2　不動産取引価格], [取引1件], [四半期（3か月）\ （例：2023年\ 第1四半期）], [そのままでは時期ごとの変化が分からない\ → 3か月ごとの件数と平均にまとめる\ 価格は上から2けたの目安\ いろいろな種類が混ざる],
-    [3　消費者物価指数], [品目×月の比べる数\ （2025年の値段を\ 100とする）], [月], [年・年度の行が混ざる → 月だけ選ぶ\ 番号が0で始まる行はまとめの数\ → 一つ一つの品目と分ける])
+    [2　不動産取引価格], [取引1件], [四半期\ （例：2023年\ 第1四半期）], [そのままでは時系列にならない\ → 四半期ごとに件数・平均を集計\ 価格は有効数字2桁／種類が混在],
+    [3　消費者物価指数], [品目×月の指数], [月\ （2025年＝100）], [年・年度の行が混ざる → 月だけ選ぶ\ コードが0で始まる行は集計行\ → 個別品目と分ける])
 ]
 #slide([ハンズオンの手順])[
   #set text(size: 36pt)
@@ -443,11 +513,11 @@
         ([CSVを準備する], [元データはコピー。個人情報はマスキング]),
         ([中身をAIに説明させる], [データの全体像を確認]),
         ([何を知りたいか決める], [分析の「狙い」を一言で]),
-        ([ダッシュボードを依頼する], [ダッシュボード＝HTMLのファイル。狙いも伝える]),
-        ([ブラウザで開く], [保存してダブルクリック（方法は配った紙）]),
+        ([ダッシュボードを依頼する], [狙いと一緒にAIへ伝える]),
+        ([ブラウザで開く], [HTMLを保存してダブルクリック]),
         ([数字を照らし合わせる], [AIの出力を元データと照らして確かめる]),
         ([見やすく直す], [他の人が見ても分かるように調整]),
-        ([分かったことを短くまとめる], [報告に使うメモにする]),
+        ([Markdownにまとめる], [分かったことをレポートに]),
       ).enumerate().map(((k, it)) => (
         text(fill: g, size: 36pt, font: ("Mamelon 5 Hi", "Hiragino Sans"))[#(k + 1)],
         text(font: ("Mamelon 5 Hi", "Hiragino Sans"))[#it.at(0)],
@@ -476,45 +546,40 @@
 #dense([STEP 1・2 用意して、説明させる])[
   #step-pair(
     (1, [CSVを準備する], (
-      ([やること], [Googleドライブから\ データをダウンロードする\ コピーを作業用にする]),
-      ([確認すること], [Excelで開いて見る（保存しない）\ 文字化け、行数、列名\ 個人情報の列がないか]),
+      ([やること], [Googleドライブから\ データを落とす\ コピーを作業用にする]),
+      ([確認すること], [文字化けしないか\ 行数と列名\ 個人情報の列がないか]),
       ([ありがちな失敗], [元データを\ そのまま書き換える]))),
     (2, [中身をAIに説明させる], (
-      ([依頼例], [「添付のCSVを読んで、\ ①1行が何か、期間、行数\ ②各列の意味と単位\ ③数字のはずなのに文字扱いの列、\ 　空欄（0とは区別して）\ 分からないことは\ 『分からない』と書いて」]),
+      ([依頼例], [「添付のCSVを読んで、\ ①1行が何か、期間、行数\ ②各列の意味と単位\ ③文字で読まれた列、空欄\ （0とは区別して）\ 分からないことは\ 『分からない』と書いて」]),
       ([確認すること], [1行の単位・時間の単位が\ 自分の理解と合うか\ 合ったら、ワークシート2-1へ]),
       ([ありがちな失敗], [説明を読まずに進めて\ あとで数字が合わなくなる]))))
-  #text(size: 22pt, font: FB, fill: gd)[依頼例の文は、Googleドライブの「貼る文\_vol2.txt」からコピーできる]
 ]
 #dense([STEP 3以降は、AIと対話して進める])[
-  #grid(columns: (auto, 1fr), column-gutter: 28pt, align: bottom,
-    lead[STEP 2 のあと、次の文を貼る],
-    text(size: 22pt, font: FB, fill: gd)[ドライブの「貼る文\_vol2.txt」からコピー])
+  #lead[STEP 2 まで終わったら、同じチャットに、次の文を貼る]
   #v(14pt)
-  #block(fill: gl, radius: 14pt, inset: (x: 20pt, y: 14pt), width: 100%)[
-    #set text(size: 21pt, fill: rgb("#333"))
-    #set par(leading: 0.5em)
+  #block(fill: gl, radius: 14pt, inset: 20pt, width: 100%)[
+    #set text(size: 22pt, fill: rgb("#333"))
+    #set par(leading: 0.6em)
     #align(left)[
       ここから、次の順で分析を進めたい。1回に1つだけ案内して。\
       狙いを決める → ダッシュボードを作る → HTMLを開く →\
       数字を確かめる → 見やすく直す → 分かったことをまとめる\
       私が「できた」と言うまで、次へ進まないで。作るものは、あなたが作って。\
       最初に、私のPCがMacかWindowsかを聞いて。\
-      専門用語は使わないで。使うときは、ひとことで説明して。\
-      ダッシュボードは1ファイルのHTMLで、インターネットにつながなくても開けるようにして。\
+      ダッシュボードは1ファイルのHTMLで、外部ライブラリなし。\
       画面の上に、確かめ用の数字（合計・最大など）を出して。見やすく直しても、数字は変えないで。
     ]
   ]
   #v(10pt)
-  #grid(columns: (0.93fr, 1.07fr), column-gutter: 24pt, align: top + left,
-    text(size: 22pt, fill: rgb("#444"))[進めながら、ワークシートの2-1〜2-5を埋める \ 保存のしかたは、配った紙 \ 「ことばと困ったとき」],
-    text(size: 22pt, fill: rgb("#444"))[早く終わった人は、PART 1の道具をAIに頼んでみる。 \ 最後に「インターネットのページのように開ける、 \ 1つのファイルでお願い」を付ける])
+  #text(size: 24pt, fill: rgb("#444"))[進めながら、ワークシートの2-1〜2-5を埋める]
 ]
+// ===== 第5章 =====
 #slide([報告の型])[
   #set text(size: 36pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")
   #pad(left: 4pt)[#align(left)[
     #grid(columns: (auto, 1fr), row-gutter: 28pt, column-gutter: 20pt,
       text(fill: g, size: 48pt)[1], [何を狙って分析したか],
-      text(fill: g, size: 48pt)[2], [どんな見せ方で、何が分かったか],
+      text(fill: g, size: 48pt)[2], [どんな出力から、どんな知見を得たか],
       text(fill: g, size: 48pt)[3], [どこを見やすくしたか])]]
 ]
 #slide([報告して、聞き合う])[
@@ -532,19 +597,17 @@
 ]
 
 // ===== 第6章 =====
-#chapter(6, "まとめ")
+#chapter(7, "まとめ")
 #slide([今日のまとめ])[
   #pad(left: 5pt)[#align(left)[
     #text(size: 30pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[作業はWBSを使って#text(fill: gd)[「誰がやっても同じ結果になる」]単位まで分割しよう]
-    #v(24pt)
+    #v(50pt)
     #text(size: 30pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[AIを使うなら#text(fill: gd)[「自分以外が見てもわかる」]という基準を置こう！]
-    #v(24pt)
-    #text(size: 30pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[見えやすくするには → #text(fill: gd)[HTMLやPowerPointなど]の適切な手段を選択しよう]
-    #v(24pt)
-    #text(size: 30pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[欲しい道具がなければ → #text(fill: gd)[AIに頼んで作ってみよう]]
-    #v(24pt)
+    #v(50pt)
+    #text(size: 30pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[見えやすくするには → #text(fill: gd)[HTMLやPPTXなど]の適切な手段を選択しよう]
+    #v(50pt)
     #text(size: 30pt, font: ("Mamelon 5 Hi", "Hiragino Sans"), weight: "regular")[データを入れるなら → #text(fill: gd)[次の3つ]を守ろう]
-    #v(14pt)
+    #v(25pt)
     #pad(left: 40pt, sub[個人情報のマスキング / 持ち出し可否の確認 / 学習利用のOFF])
   ]]
 ]
@@ -552,9 +615,5 @@
   #big[できそうなことを「次のアクション」に書く]
   #v(10pt)
   #sub[ワークシートのPART 3に、次の3つを書く]
-  #align(center, box(align(left, sub[• いつ \ • 何を使って（データ、問題、一覧） \ • 何を見える化するか])))
-  #v(14pt)
-  #sub[PART 1の道具を作ることにしてもOK]
-  #v(14pt)
-  #sub[最後に、PART 4に感想を書く]
+  #align(center, box(align(left, sub[• いつ \ • 何のデータで \ • 何を見える化するか])))
 ]
